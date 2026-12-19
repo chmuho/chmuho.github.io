@@ -6,8 +6,18 @@
 
 - `index.html`에서 소개와 기술 스택을 편집합니다.
 - `app.js`의 `projects` 배열에서 프로젝트 정보와 링크를 관리합니다.
-- `assets`에는 직접 그린 픽셀 아트, 공유용 이미지와 프로젝트 화면 캡처를 담았습니다.
+- `assets`에는 직접 그린 픽셀 아트, 공유용 이미지, 프로젝트 화면 캡처와 차량 실험 자료를 담았습니다.
 
 주식 프로젝트는 [개인 투자 분석 도우미](https://github.com/chmuho/stock-analysis-app)에서 [주식 매매전략](https://github.com/chmuho/stock-strategy-lab)으로 발전한 과정을 함께 보여줍니다. 종목 수치와 출입 기록에는 예시 데이터를 사용했습니다. Draw AI Studio는 생성 지시문 미리보기, MUHO-LOL은 기본 예시 화면입니다.
 
 별도의 빌드 없이 브라우저에서 `index.html`을 열어 확인할 수 있습니다.
+
+## 프로젝트별 바로가기
+
+- [ROS 실내 자율주행차](https://chmuho.github.io/#rover) · 5인 팀 프로젝트, 구동부 제어와 4배속 주행 영상
+- [주식 분석과 자동 모의매매](https://chmuho.github.io/#trade) · 초기 버전, 대시보드와 거래복기
+- [얼굴 인식 스마트 도어락](https://chmuho.github.io/#door) · 사용자와 출입 기록 관리
+- [MUHO-LOL](https://chmuho.github.io/#lol) · 가상 소환사 두 명의 검색과 비교, 최근 전적
+- [Draw AI Studio](https://chmuho.github.io/#studio) · 변환 설정과 생성 지시문
+
+주식과 도어락의 화면에는 가상 데이터 또는 별도의 예시를 사용했습니다. MUHO-LOL은 비공식 프로젝트로 Riot Games의 보증이나 후원을 받지 않았습니다.
