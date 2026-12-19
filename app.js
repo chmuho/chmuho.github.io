@@ -35,10 +35,10 @@ const projects = [
   tags:['Python','Raspberry Pi','Flask','SQLite'],
   context:'문 앞의 카메라, 잠금장치와 관리자 화면을 연결했습니다. 공개 화면은 가상 사용자와 테스트 기록으로 구성했습니다. 얼굴은 AI로 생성한 예시 사진입니다.',
   screens:[
+   ['door','잠금 제어','잠금 상태를 확인하고 원격으로 제어합니다','상단에 잠금 상태와 마지막 활동 시각을 표시합니다. 열기와 잠금 버튼으로 장치를 제어하고, 아래 메뉴에서 최근 출입과 침입 감지 내역을 확인합니다.'],
    ['register','신규 등록','카메라 앞에서 얼굴을 등록합니다','관리자가 ID와 이름을 입력하고 등록 버튼을 누르면 3초 뒤 카메라가 촬영합니다. 등록한 사진은 사용자 관리에서 확인하고 다시 찍을 수 있습니다.'],
    ['enrolled','등록 사진','일반 사진과 마스크 사진을 따로 관리합니다','사용자 목록에서 큰 사진을 누르면 일반 등록 사진이, 작은 사진을 누르면 마스크 착용 사진이 열립니다. 여기서는 데모 A의 두 확인 화면을 나란히 배치했습니다.','AI로 만든 가상 인물 · 등록 화면 예시'],
    ['users','사용자 관리','등록한 얼굴과 최근 출입을 확인합니다','데모 A는 일반 사진과 마스크 사진을 모두 등록했습니다. 데모 B는 일반 사진만 등록해 마스크 사진을 추가할 수 있습니다.','AI로 만든 가상 인물 · 예시 출입 기록'],
-   ['door','잠금 제어','잠금 상태를 확인하고 원격으로 제어합니다','상단에 잠금 상태와 마지막 활동 시각을 표시합니다. 열기와 잠금 버튼으로 장치를 제어하고, 아래 메뉴에서 최근 출입과 침입 감지 내역을 확인합니다.'],
    ['log','출입 기록','얼굴 인식과 원격 열림을 구분합니다','출입 시각과 사용자, 문이 열린 방식을 SQLite에 기록합니다. 같은 날의 기록에서도 자동 인식으로 통과했는지 관리자가 원격으로 열었는지 구분할 수 있습니다.'],
    ['stats','출입 통계','출입 횟수와 침입 시도를 나눠 봅니다','위쪽은 오늘의 출입 건수와 등록 인원, 아래쪽은 사용자별 출입 횟수와 최근 12시간의 침입 시도입니다. 감지 기록이 몰린 시간은 막대 길이로 비교합니다.']
   ],
@@ -80,7 +80,7 @@ const shot=([id,label])=>{
  return `<img src="${source(id)}${version}" alt="${alt[id]||label}">`;
 };
 function cover(p){
- const ids={trade:['dashboard'],door:['users','door'],lol:['profile','recent'],studio:['studio'],rover:['rover']};
+ const ids={trade:['dashboard'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['rover']};
  const photos=ids[p.art].map(id=>shot(p.screens.find(s=>s[0]===id))).join('');
  return `<div class="preview ${p.art}" style="--tone:${p.color}">${photos}</div>`;
 }
@@ -179,7 +179,8 @@ const links=document.querySelectorAll('nav a');
 function active(){
  let idx=0;
  links.forEach((l,i)=>{if($(l.hash).getBoundingClientRect().top<=130)idx=i});
- if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)idx=2;
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)idx=links.length-1;
  links.forEach((l,i)=>l.classList.toggle('active',i===idx));
 }
 render();active();route();window.addEventListener('scroll',active,{passive:true});
+window.addEventListener('resize',active);
