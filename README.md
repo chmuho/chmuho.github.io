@@ -1,6 +1,6 @@
 # Muho · 개발자 포트폴리오
 
-[포트폴리오 열기](https://chmuho.github.io/) · [주식 매매전략 시연](https://chmuho.github.io/stock-strategy-lab/)
+[포트폴리오 열기](https://chmuho.github.io/)
 
 공개 프로젝트의 개발 배경과 구현 방식을 소개합니다. HTML, CSS, JavaScript로 만들었으며 GitHub Pages에서 제공합니다.
 
@@ -17,9 +17,9 @@
 ## 프로젝트별 바로가기
 
 - [ROS 실내 자율주행차](https://chmuho.github.io/#rover) · 주행 영상, 차체, 센서, 지도 작성, 경로 계획과 모터 제어 · [제작 가이드](https://github.com/chmuho/ros-indoor-rover/blob/main/docs/BUILD.md)
-- [주식 분석과 자동 모의매매](https://chmuho.github.io/#trade) · 초기 버전, 대시보드와 거래복기
-- [얼굴 인식 스마트 도어락](https://chmuho.github.io/#door) · 사용자와 출입 기록 관리
+- [주식 분석과 자동 모의매매](https://chmuho.github.io/#trade) · 초기 버전, 대시보드와 거래복기 · [시연](https://chmuho.github.io/stock-strategy-lab/)
+- [얼굴 인식 스마트 도어락](https://chmuho.github.io/#door) · 사용자 등록, 일반·마스크 사진 확인과 출입 기록 관리
 - [MUHO-LOL](https://chmuho.github.io/#lol) · 가상 소환사 두 명의 검색과 비교, 최근 전적
 - [Draw AI Studio](https://chmuho.github.io/#studio) · 변환 설정과 생성 지시문
 
-주식과 도어락의 화면에는 가상 데이터 또는 별도의 예시를 사용했습니다. MUHO-LOL은 비공식 프로젝트로 Riot Games의 보증이나 후원을 받지 않았습니다.
+주식과 도어락의 화면에는 가상 데이터 또는 별도의 예시를 사용했습니다. 얼굴 사진은 AI로 만든 가상 인물입니다. MUHO-LOL은 비공식 프로젝트로 Riot Games의 보증이나 후원을 받지 않았습니다.

@@ -149,7 +149,7 @@ dialog:not(#zoom){width:min(94vw,1080px);scrollbar-width:thin}
 .pager{flex:none;font:600 14px/1.1 Consolas,monospace;gap:12px}
 .pager button{width:36px;height:36px;font:20px Arial;border:1px solid var(--line);border-radius:50%}
 .pager button:hover{background:var(--sub)}
-#zoom img:is([src$="users.webp"],[src$="register.webp"],[src$="stats.webp"],[src$="settings.webp"]){width:auto;max-width:100%}
+#zoom img:is([src*="/users.webp"],[src*="/register.webp"],[src*="/enrolled.webp"],[src$="stats.webp"],[src$="settings.webp"]){width:auto;max-width:100%}
 @media(max-width:900px){
 .feature{gap:20px;grid-template-columns:minmax(0,1.5fr) 1fr}
 #detail .body{padding:20px}
