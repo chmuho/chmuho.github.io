@@ -10,11 +10,13 @@
 
 주식 프로젝트는 [개인 투자 분석 도우미](https://github.com/chmuho/stock-analysis-app)에서 [주식 매매전략](https://github.com/chmuho/stock-strategy-lab)으로 발전한 과정을 함께 보여줍니다. 종목 수치와 출입 기록에는 예시 데이터를 사용했습니다. Draw AI Studio는 생성 지시문 미리보기, MUHO-LOL은 기본 예시 화면입니다.
 
+프로젝트를 열고 기능 이름 또는 좌우 방향키로 장면을 바꿉니다. 사진을 누르면 확대됩니다. 개발 배경은 하단에서 펼칠 수 있습니다.
+
 별도의 빌드 없이 브라우저에서 `index.html`을 열어 확인할 수 있습니다.
 
 ## 프로젝트별 바로가기
 
-- [ROS 실내 자율주행차](https://chmuho.github.io/#rover) · 5인 팀 프로젝트, 구동부 제어와 4배속 주행 영상
+- [ROS 실내 자율주행차](https://chmuho.github.io/#rover) · 주행 영상, 차체, 센서, 지도 작성, 경로 계획과 모터 제어 · [제작 가이드](https://github.com/chmuho/ros-indoor-rover/blob/main/docs/BUILD.md)
 - [주식 분석과 자동 모의매매](https://chmuho.github.io/#trade) · 초기 버전, 대시보드와 거래복기
 - [얼굴 인식 스마트 도어락](https://chmuho.github.io/#door) · 사용자와 출입 기록 관리
 - [MUHO-LOL](https://chmuho.github.io/#lol) · 가상 소환사 두 명의 검색과 비교, 최근 전적
