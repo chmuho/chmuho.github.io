@@ -150,6 +150,9 @@ dialog:not(#zoom){width:min(94vw,1080px);scrollbar-width:thin}
 .pager{flex:none;font:600 14px/1.1 Consolas,monospace;gap:12px}
 .pager button{width:36px;height:36px;font:20px Arial;border:1px solid var(--line);border-radius:50%}
 .pager button:hover{background:var(--sub)}
+.pager button:last-child{width:auto;min-width:108px;gap:6px;border-radius:20px;padding:0 13px;color:var(--blue);background:var(--sub);border-color:transparent}
+.pager button:last-child:hover{border-color:currentColor}
+.pager button span{font:650 14px/1.3 "Pretendard Variable",sans-serif}
 #zoom img:is([src*="/users.webp"],[src*="/register.webp"],[src*="/enrolled.webp"],[src$="stats.webp"],[src$="settings.webp"]){width:auto;max-width:100%}
 @media(max-width:900px){
 .feature{gap:20px;grid-template-columns:minmax(0,1.5fr) 1fr}
@@ -162,9 +165,12 @@ dialog:not(#zoom){width:min(94vw,1080px);scrollbar-width:thin}
 #detail .body{padding:18px 16px 13px}
 .project-head{display:block;padding:0}
 .project-head h2{padding-right:32px}
-#detail .actions{margin-top:12px;gap:5px}
+#detail .actions{margin-top:12px;gap:5px;justify-content:flex-start}
 #detail .actions a{font-size:13px;height:33px;padding:0 9px;gap:2px}
-#detail .switch{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:4px;margin:14px 0;border:0}
+#detail .switch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:14px 0;border:0}
+#detail .switch button{grid-column:span 2}
+#detail .switch:has(>:nth-child(4):last-child) button,
+#detail .switch:has(>:nth-child(5):last-child) button:nth-child(n+4){grid-column:span 3}
 #detail .switch button{font-size:13px;padding:7px 3px;border:none;border-radius:6px;background:var(--sub)}
 #detail .switch [aria-pressed=true]{background:#2856ed;color:white}
 .feature{grid-template-columns:1fr;gap:15px}
@@ -201,13 +207,13 @@ h1{margin:16px 0}
 .stack p{margin-bottom:10px}
 .stack span{display:block;margin:0;font-size:15px}
 
-.copy p{max-width:35em;font-size:clamp(16px,1.35vw,18px)}
+.copy p{max-width:35em;font-size:clamp(16px,1.35vw,18px);text-wrap:balance}
 #skills{border-top:0;border-bottom:1px solid var(--line)}
-.certs{display:grid;grid-template-columns:auto 1fr;gap:4%;align-items:center;padding:30px 0}
+.certs{display:grid;grid-template-columns:auto 1fr;gap:3%;align-items:center;padding:28px 0}
 .certs h2{font-size:22px;letter-spacing:-.04em}
-.certs ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0;padding:0}
-.certs li{display:flex;gap:12px;align-items:center;font-size:clamp(15px,1.25vw,18px);font-weight:720;line-height:1.35}
-.certs svg{width:44px;height:44px;padding:10px;flex:none;border-radius:13px;color:var(--blue);background:var(--sub);stroke-width:1.85}
+.certs ul{list-style:none;display:flex;justify-content:space-between;gap:10px;margin:0;padding:0}
+.certs li{display:flex;gap:9px;align-items:center;font-size:clamp(15px,1.25vw,18px);font-weight:720;line-height:1.35}
+.certs svg{width:40px;height:40px;padding:9px;flex:none;border-radius:12px;color:var(--blue);background:var(--sub);stroke-width:1.85}
 #projects{padding-top:40px}
 #cards{gap:22px}
 @media(min-width:1150px){
@@ -250,13 +256,15 @@ h1{margin:16px 0}
 @media(max-width:1050px){
 nav{gap:22px}
 .portrait{margin-right:4%}
-.certs ul{grid-template-columns:repeat(2,1fr)}
-.certs{gap:8%}
+.certs{display:block}
+.certs ul{margin-top:14px}
+.certs svg{width:32px;height:32px;padding:6px}
 #experience .block{display:block}
 .service{margin-top:15px;gap:4%}
 }
 @media(max-width:900px){
 nav{gap:16px;font-size:14px}
+.certs ul{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .portrait{width:25%}
 .hero .actions{gap:16px}
 .service dl div{gap:8px}
@@ -272,17 +280,23 @@ nav{display:none}
 h1{font-size:clamp(28px,8.2vw,42px);margin:10px 0}
 .eyebrow{font-size:11px;letter-spacing:.08em;gap:8px}
 .copy p{font-size:15px;max-width:31em}
+.copy p br{display:initial}
 .hero .actions{margin-top:18px;gap:16px}
 .hero .mail{font-size:14px;gap:5px}
 .hero .mail svg{width:17px}
 .certs{display:block;padding:20px 0}
 .certs h2,#experience h2{font-size:19px}
-.certs ul{margin-top:14px;gap:12px 6px}
+.certs ul{grid-template-columns:repeat(2,1fr);gap:12px 6px}
 .certs li{gap:7px;font-size:14px}
 .certs svg{width:32px;height:32px;padding:6px;border-radius:9px}
 #projects{padding-top:26px}
 .card .body p{font-size:15px}
 .card .proof{font-size:14px}
+#detail .more{flex-direction:column-reverse;gap:8px}
+.pager{width:100%;justify-content:space-between}
+.pager button:last-child{min-width:102px}
+.pager button span{font-size:13px}
+.pager output{margin-right:auto}
 .service{grid-template-columns:1fr;gap:20px}
 footer .row{flex-wrap:wrap}
 footer .foot-mail{width:100%;order:3;justify-content:start}
