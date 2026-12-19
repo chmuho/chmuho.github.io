@@ -112,13 +112,10 @@ dialog h2{font-size:22px}
 #zoom img{max-width:none;max-height:none;width:950px}
 #zoom img[src$="door.webp"],#zoom img[src$="log.webp"]{width:100%}
 }
-.card.rover{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
-.preview.rover{padding:0;height:100%;width:100%}
+.preview.rover{position:relative;padding:0;width:100%}
 .preview.rover img{width:100%;height:100%;object-fit:cover;object-position:center 35%;border-radius:0;box-shadow:none}
 .card.rover:hover img{transform:scale(1.03)}
-.rover .body{padding:clamp(22px,3vw,50px)}
 .highlight,.story strong{color:var(--blue);font-size:14px;display:block;font-weight:750;margin-bottom:10px}
-.rover h3{font-size:clamp(22px,2.2vw,32px)}
 .preview.lol{flex-direction:column;justify-content:start;align-items:center;gap:0}
 .preview.lol img{border-radius:9px 9px 0 0;box-shadow:none}
 .preview.lol img+img{border-radius:0;background:#1b2030;padding:2% 3% 0}
@@ -142,6 +139,10 @@ dialog:not(#zoom){width:min(94vw,1080px);scrollbar-width:thin}
 .story{overflow-wrap:anywhere}
 .story h3{font-size:clamp(21px,1.78vw,26px);line-height:1.37;margin:0 0 12px}
 .story small{font:500 13px/1.55 "Pretendard Variable",sans-serif;display:block;color:var(--text);margin-top:14px}
+.chapters{display:grid;gap:7px;margin-top:15px}
+.chapters button{justify-content:flex-start;gap:12px;font-size:14px;padding:9px 12px;background:var(--sub);border-radius:9px}
+.chapters button:hover,.chapters button:focus-visible{box-shadow:inset 0 0 0 1px var(--blue)}
+.chapters span{color:var(--blue);font-variant-numeric:tabular-nums}
 .more{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);align-items:start}
 .more details{font-size:14px;color:var(--text)}
 .more summary{cursor:pointer;font-weight:650;line-height:36px}
@@ -158,8 +159,6 @@ dialog:not(#zoom){width:min(94vw,1080px);scrollbar-width:thin}
 .story p{font-size:15px}
 }
 @media(max-width:740px){
-.card.rover{display:block}
-.preview.rover{height:auto}
 #detail .body{padding:18px 16px 13px}
 .project-head{display:block;padding:0}
 .project-head h2{padding-right:32px}
@@ -211,7 +210,15 @@ h1{margin:16px 0}
 .certs svg{width:44px;height:44px;padding:10px;flex:none;border-radius:13px;color:var(--blue);background:var(--sub);stroke-width:1.85}
 #projects{padding-top:40px}
 #cards{gap:22px}
-.card:not(.rover),.card .body{display:flex;flex-direction:column}
+@media(min-width:1150px){
+ #cards{display:flex;flex-wrap:wrap;justify-content:center}
+ .card{width:calc((100% - 44px)/3)}
+ .card .body{padding:20px}
+ .card h3{font-size:21px}
+ .card .tags{gap:5px}
+ .card .tags span{font-size:12px;padding:5px 7px}
+}
+.card,.card .body{display:flex;flex-direction:column;min-width:0}
 .card .body{flex:1}
 .card .tags{padding:16px 0 20px;margin:0}
 .card .body p{font-size:16px}
@@ -220,8 +227,6 @@ h1{margin:16px 0}
 .proof a{position:relative;z-index:1;gap:4px}
 .proof a:first-child{color:var(--blue)}
 .proof a:hover{text-decoration:underline;text-underline-offset:4px}
-.card.rover .body{padding:clamp(22px,2.5vw,36px)}
-.preview.rover{position:relative;aspect-ratio:auto;min-height:300px}
 .preview.rover img,.reel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reel:not(.loaded){opacity:0}
 .reel-tag,.preview-toggle{position:absolute;bottom:14px;background:#101c37db;color:#fff;border:1px solid #ffffff50;backdrop-filter:blur(5px)}
@@ -255,7 +260,6 @@ nav{gap:16px;font-size:14px}
 .portrait{width:25%}
 .hero .actions{gap:16px}
 .service dl div{gap:8px}
-.card.rover{grid-template-columns:42% 58%}
 .card .tags{gap:4px}
 }
 @media(max-width:740px){
@@ -277,7 +281,6 @@ h1{font-size:clamp(28px,8.2vw,42px);margin:10px 0}
 .certs li{gap:7px;font-size:14px}
 .certs svg{width:32px;height:32px;padding:6px;border-radius:9px}
 #projects{padding-top:26px}
-.preview.rover{min-height:0;aspect-ratio:16/9}
 .card .body p{font-size:15px}
 .card .proof{font-size:14px}
 .service{grid-template-columns:1fr;gap:20px}

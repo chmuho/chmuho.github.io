@@ -1,22 +1,22 @@
 const projects = [
  {
   title:'ROS 실내 자율주행차',repo:'ros-indoor-rover',art:'rover',color:'#e2ebff',group:[2],
-  desc:'ROS의 이동·회전 명령을 네 모터의 속도로 변환했습니다. 커브에서는 안쪽 바퀴를 더 느리게 돌리고, 후진할 때도 의도한 방향으로 도는지 팀과 함께 점검했습니다.',
-  tags:['ROS','C++','Arduino','Cartographer'],
-  context:'2023년 IoT 프로그래밍 수업에서 다섯 명이 차체 조립부터 실내 주행까지 함께 진행했습니다. 저는 네 모터의 구동과 ROS 속도 명령 연동을 중심으로 작업했습니다.',
+  desc:'목적지를 지정하면 라이다로 실내 지도를 그리며 이동합니다. 가던 길에 상자가 놓이면 주변의 빈 공간을 찾아 돌아갑니다.',
+  tags:['ROS','SLAM','C++','Arduino'],
+  context:'주행 중에 길이 막혀도 목적지까지 갈 수 있도록 팀과 함께 센서, 지도 작성, 경로 계획, 차량 제어를 하나의 시스템으로 연결했습니다. 실제 차량에 명령을 보낼 때는 전진과 후진에서 회전 방향이 어떻게 달라지는지 확인하며 제어 코드를 다듬었습니다.',
   screens:[
-   ['drive','주행 영상','길을 막은 상자를 만나면','처음 17초는 이동 중에 놓인 상자를 피하는 실험입니다. 이어지는 장면에서는 상자 사이의 빈 공간을 지나 목적지로 이동합니다.','2023 · 5인 팀 실험 · 4배속 · 무음'],
-   ['rover','차체 구조','센서와 구동부를 두 층으로 나눴습니다','위층의 라즈베리파이는 센서 데이터를 ROS에 전달합니다. 아래층의 Arduino Mega는 주행 명령을 받아 네 바퀴를 움직입니다.','공동 제작 · 모터 제어와 ROS 연동 중심으로 참여'],
+   ['drive','주행 영상','주행 중에 길이 막히면 어떻게 될까요?','첫 장면에서는 달리는 차 앞에 상자를 놓았습니다. 차가 방향을 바꿔 상자를 돌아갑니다. 두 번째 장면에서는 여러 상자 사이로 차가 지나갈 길을 찾습니다.','실제 주행 영상 · 4배속 · 무음'],
+   ['rover','차체 구조','센서와 구동부를 두 층으로 나눴습니다','위층의 라즈베리파이는 센서 데이터를 받아 주변 지도를 만들고 이동 경로를 계산합니다. 아래층의 아두이노는 이동 명령에 맞춰 네 바퀴를 구동합니다.','Raspberry Pi · Arduino Mega 2560'],
    ['sensors','센서 연결','벽까지의 거리와 차체의 회전을 함께 읽습니다','LD06 라이다가 주변을 한 바퀴 훑어 거리를 재고, MPU-9250은 가속도와 회전 속도를 측정합니다. 차체 중심에서 센서가 얼마나 떨어져 있는지 URDF에 기록했습니다.','LD06 · UART　 /　 MPU-9250 · I²C'],
    ['flow','ROS 지도 작성','로봇이 이동하면서 지도를 채웁니다','Cartographer가 라이다로 읽은 벽의 형태를 직전 관측과 맞추고 관성 센서로 움직임을 추정합니다. 그 결과를 한 칸이 5cm인 지도로 표시합니다.','재현용 ROS 노드 구성도'],
-   ['path','경로 계획','목적지까지의 길과 당장 피할 장애물을 나눠 봅니다','RViz에서 목표점을 찍으면 Navfn이 지도 위의 전체 경로를 찾습니다. DWA는 차체 주변 5m × 5m 안에서 여러 속도로 움직여 보고 충돌을 피할 방향을 고릅니다.','실험 당시 RViz 경로 화면'],
+   ['path','경로 계획','새 장애물이 나타나면 방향을 바꿉니다','RViz에서 목적지를 지정하면 Navfn이 지도에서 전체 경로를 찾습니다. 주행 중에는 DWA가 주변 5m × 5m 범위에서 여러 속도와 방향으로 움직일 때의 궤적을 예측해 장애물을 피할 경로를 고릅니다.','실험 당시 RViz 경로 화면'],
    ['motors','모터 제어','회전할 때 안쪽 바퀴를 더 느리게','처음에는 키 입력으로 네 바퀴의 방향을 확인했습니다. 이후 ROS의 전진 속도와 회전 속도를 좌우 모터 명령으로 바꾸고, 후진할 때의 회전 방향까지 점검했습니다.','Mega 2560 · ULN2003 · 스텝 모터 4개']
   ],
   note:'GitHub에서 당시 최종 코드와 재현용 패키지를 구분해 볼 수 있습니다. 제작 가이드에는 배선부터 지도 저장, 목표점 지정, 모터 점검까지 담았습니다. 재현용 코드는 실차에서 다시 검증하기 전입니다.'
  },
  {
   title:'주식 분석과 자동 모의매매',repo:'stock-strategy-lab',art:'trade',color:'#dce9ff',group:[1,3],
-  desc:'매수 신호와 모의 체결 시점을 분리해 차트에 표시했습니다. 주문을 보류한 이유와 거래 비용을 뺀 손익까지 추적할 수 있습니다.',
+  desc:'여러 종목을 동시에 살피며 조건에 맞는 순간을 포착합니다. 장이 끝나면 차트에서 매매 근거와 모의 체결 가격, 비용을 뺀 손익을 함께 확인할 수 있습니다.',
   tags:['Python','JavaScript','Node.js','Canvas'],
   context:'한 종목을 살펴보는 동안 다른 종목이 조건에 들어오는 순간을 놓쳤습니다. 장중 감시를 자동화한 뒤에는 매수 근거와 매도 결과를 연결하는 데 집중했습니다.',
   screens:[
@@ -31,7 +31,7 @@ const projects = [
  },
  {
   title:'얼굴 인식 스마트 도어락',repo:'rasberry',art:'door',color:'#d5f6e9',group:[2,1],
-  desc:'카메라의 얼굴 인식 결과를 잠금장치에 연결했습니다. 웹에서 문을 원격으로 제어하고 출입 기록에서 얼굴 인식과 원격 열림을 구분할 수 있습니다.',
+  desc:'등록된 얼굴을 인식하면 문이 열립니다. 외부에서도 웹으로 문을 열고, 출입 기록에서 누가 언제 어떤 방식으로 들어왔는지 확인할 수 있습니다.',
   tags:['Python','Raspberry Pi','Flask','SQLite'],
   context:'문 앞의 카메라, 잠금장치와 관리자 화면을 연결했습니다. 공개 화면은 가상 사용자와 테스트 기록으로 구성했습니다. 얼굴은 AI로 생성한 예시 사진입니다.',
   screens:[
@@ -46,7 +46,7 @@ const projects = [
  },
  {
   title:'MUHO-LOL',repo:'lol-analyzer',art:'lol',color:'#dce1fc',group:[1,3],
-  desc:'두 소환사의 최근 10경기를 챔피언과 포지션별로 집계했습니다. 첫 검색 결과를 유지해 두 사람의 승률과 전적을 한 화면에서 비교합니다.',
+  desc:'두 소환사의 최근 10경기를 나란히 비교합니다. 검색 화면을 오가지 않고도 각자 어떤 챔피언과 포지션에서 좋은 성적을 냈는지 알 수 있습니다.',
   tags:['JavaScript','Express','Node.js'],
   context:'전체 랭크가 비슷해도 최근 활약한 챔피언과 주로 플레이한 포지션은 다릅니다. 검색부터 두 사람의 전적 비교까지 한 화면에서 이어지도록 만들었습니다. 공개 전적은 가상 소환사의 예시입니다.',
   screens:[
@@ -74,7 +74,7 @@ const $ = s=>document.querySelector(s);
 const icon='<svg class="sm"><use href="#out"/></svg>';
 const details=$('dialog'),zoom=$('#zoom');
 const evidence={
- rover:['5인 팀 · 모터 제어 및 ROS 연동','주행 영상 31초','제작 가이드','ros-indoor-rover/blob/main/docs/BUILD.md'],
+ rover:['자율주행 · 팀 프로젝트','주행 영상 31초','제작 가이드','ros-indoor-rover/blob/main/docs/BUILD.md'],
  trade:['데이터 처리 · 거래 재생','모의매매 시연','테스트 코드 10건','stock-strategy-lab/tree/main/test'],
  door:['IoT · 웹 서비스','관리 화면 보기','제어 코드','rasberry/blob/main/final_doorlock.py'],
  lol:['API 연동 · 데이터 분석','전적 비교','소스 코드','lol-analyzer'],
@@ -83,7 +83,7 @@ const evidence={
 const source=id=>id==='flow'?'assets/flow.svg':'assets/'+id+(['rover','path','sensors','motors','drive'].includes(id)?'.jpg':'.webp');
 const shot=([id,label])=>{
  const alt={users:'가상 사용자 두 명의 얼굴 사진과 등록 상태',enrolled:'데모 A의 일반 등록 사진과 마스크 착용 사진을 나란히 보여주는 예시'};
- const version=['users','register'].includes(id)?'?v=5':'';
+ const version=id==='drive'?'?v=9':['users','register'].includes(id)?'?v=5':'';
  return `<img src="${source(id)}${version}" alt="${alt[id]||label}">`;
 };
 let stopPreview=()=>{};
@@ -119,9 +119,9 @@ function attachPreview(el){
  stopPreview=()=>{video.pause();observer.disconnect();modalObserver.disconnect();prefs.removeEventListener('change',change);document.removeEventListener('visibilitychange',update)};
 }
 function cover(p){
- const ids={trade:['dashboard'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['rover']};
+ const ids={trade:['dashboard'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['drive']};
  const photos=ids[p.art].map(id=>shot(p.screens.find(s=>s[0]===id))).join('');
- const reel=p.art==='rover'?'<video class="reel" muted loop playsinline aria-hidden="true" preload="none" src="assets/rover-preview.mp4"></video><span class="reel-tag">주행 실험 · 4배속</span><button class="preview-toggle" aria-label="주행 미리보기 재생">▶</button>':'';
+ const reel=p.art==='rover'?'<video class="reel" muted loop playsinline aria-hidden="true" preload="none" src="assets/rover-preview.mp4?v=9"></video><span class="reel-tag">주행 실험 · 6배속</span><button class="preview-toggle" aria-label="주행 미리보기 재생">▶</button>':'';
  return `<div class="preview ${p.art}" style="--tone:${p.color}">${photos}${reel}</div>`;
 }
 function tags(p){return '<div class="tags">'+p.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>';}
@@ -171,11 +171,26 @@ function show(p){
    const [id,label,title,desc,note]=screen;
    const video=panel.querySelector('video');
    if(video)video.pause();
-   const media=id==='drive'?`<video controls playsinline muted preload="metadata" poster="${source(id)}" aria-label="실내에서 상자를 피하고 통과하는 차량, 소리 없음" src="assets/drive.mp4"></video>`:
+   const media=id==='drive'?`<video controls playsinline muted preload="metadata" poster="${source(id)}?v=9" aria-label="실내에서 상자를 피하고 통과하는 차량, 소리 없음" src="assets/drive.mp4?v=9"></video>`:
      `<button class="shot" aria-label="${label} 화면 확대">${shot(screen)}<span>확대 ↗</span></button>`;
    panel.innerHTML=`<section class="feature"><div class="stage">${media}</div>
     <div class="story"><strong>${String(index+1).padStart(2,'0')}　${label}</strong>
     <h3>${title}</h3><p>${desc}</p>${note?'<small>'+note+'</small>':''}</div></section>`;
+   if(id==='drive'){
+     const player=panel.querySelector('video');
+     const chapters=document.createElement('div');
+     chapters.className='chapters';
+     for(const [seconds,label] of [[0,'갑자기 나타난 상자'],[16,'상자 사이 통과']]){
+       const jump=document.createElement('button');
+       jump.innerHTML=`<span>▶ 0:${String(seconds).padStart(2,'0')}</span> ${label}`;
+       jump.onclick=()=>{
+         player.currentTime=seconds;
+         player.play().catch(()=>{player.controls=true});
+       };
+       chapters.append(jump);
+     }
+     panel.querySelector('.story').append(chapters);
+   }
    const btn=panel.querySelector('button.shot');
    if(btn)btn.onclick=()=>{
      $('#zoom div').innerHTML=shot(screen);
