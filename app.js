@@ -1,8 +1,8 @@
 const projects = [
  {
   title:'ROS 실내 자율주행차',repo:'ros-indoor-rover',art:'rover',color:'#e2ebff',group:[2],
-  desc:'실내 지도를 만들고, 목적지까지 가는 길에 나타난 장애물을 피해 움직이는 네 바퀴 로봇입니다.',
-  tags:['ROS','Cartographer','Arduino','C++'],
+  desc:'ROS의 이동·회전 명령을 네 모터의 속도로 변환했습니다. 커브에서는 안쪽 바퀴를 더 느리게 돌리고, 후진할 때도 의도한 방향으로 도는지 팀과 함께 점검했습니다.',
+  tags:['ROS','C++','Arduino','Cartographer'],
   context:'2023년 IoT 프로그래밍 수업에서 다섯 명이 차체 조립부터 실내 주행까지 함께 진행했습니다. 저는 네 모터의 구동과 ROS 속도 명령 연동을 중심으로 작업했습니다.',
   screens:[
    ['drive','주행 영상','길을 막은 상자를 만나면','처음 17초는 이동 중에 놓인 상자를 피하는 실험입니다. 이어지는 장면에서는 상자 사이의 빈 공간을 지나 목적지로 이동합니다.','2023 · 5인 팀 실험 · 4배속 · 무음'],
@@ -16,11 +16,11 @@ const projects = [
  },
  {
   title:'주식 분석과 자동 모의매매',repo:'stock-strategy-lab',art:'trade',color:'#dce9ff',group:[1,3],
-  desc:'장중 신호를 찾아 모의매매하고 매수 근거와 비용 차감 손익을 복기합니다.',
+  desc:'매수 신호와 모의 체결 시점을 분리해 차트에 표시했습니다. 주문을 보류한 이유와 거래 비용을 뺀 손익까지 추적할 수 있습니다.',
   tags:['Python','JavaScript','Node.js','Canvas'],
   context:'한 종목을 살펴보는 동안 다른 종목이 조건에 들어오는 순간을 놓쳤습니다. 장중 감시를 자동화한 뒤에는 매수 근거와 매도 결과를 연결하는 데 집중했습니다.',
   screens:[
-   ['dashboard','대시보드','매수 신호가 나온 이유를 차트 옆에서 확인합니다','왼쪽은 거래량과 1분봉, 오른쪽은 조건별 통과 여부입니다. 예시에서는 직전 고점을 돌파하고 거래량이 평균의 1.8배에 도달했습니다. 다음 분의 모의 매수 위치는 B로 표시합니다.','실제 대시보드 UI · 가상 종목과 예시 조건'],
+   ['dashboard','대시보드','매수 신호가 나온 이유를 차트 옆에서 확인합니다','이미 끝난 분봉으로만 매수 조건을 검사합니다. 이 예시에서는 거래량이 평균의 1.8배로 늘며 직전 고점을 넘었습니다. 다음 분에 체결된 모의 주문을 B로 따로 표시했습니다.','실제 대시보드 UI · 가상 종목과 예시 조건'],
    ['journal','거래복기','누적 금액에 가려진 하루 단위의 결과를 봅니다','연도와 월을 고르면 매도한 날짜별로 비용을 차감한 실현손익을 모읍니다. 가운데 기준선에서 왼쪽은 손실, 오른쪽은 수익입니다. 각 날짜에 몇 건을 청산했는지도 함께 봅니다.','거래복기 UI · 모의 예시 16건'],
    ['analysis','초기 버전','첫 버전에서는 사용자가 직접 종목을 골랐습니다','Python으로 만든 개인 투자 분석 도우미입니다. 종목별 위험도, 거래량과 배당 정보를 비교하고 투자금을 입력해 예상 세후 손익을 계산했습니다. 다음 버전에서는 Node.js 서버가 장중 후보를 갱신하고 규칙에 맞는 거래를 모의 체결합니다.','1차 개발 · 예시 가격'],
    ['trade','거래 재생','신호 발생과 실제 모의 체결을 구분합니다','목표가에 도달하자마자 팔면 같은 종목을 더 비싸게 다시 사는 일이 있었습니다. 공개 시연에서는 한 분씩 이동하며 매수 B와 매도 S 사이의 가격, 거래 비용과 순손익을 확인할 수 있습니다.','공개판 · 합성 가격'],
@@ -31,24 +31,24 @@ const projects = [
  },
  {
   title:'얼굴 인식 스마트 도어락',repo:'rasberry',art:'door',color:'#d5f6e9',group:[2,1],
-  desc:'얼굴로 문을 열고 웹에서 사용자 등록과 출입 기록을 관리합니다.',
+  desc:'카메라의 얼굴 인식 결과를 잠금장치에 연결했습니다. 웹에서 문을 원격으로 제어하고 출입 기록에서 얼굴 인식과 원격 열림을 구분할 수 있습니다.',
   tags:['Python','Raspberry Pi','Flask','SQLite'],
   context:'문 앞의 카메라, 잠금장치와 관리자 화면을 연결했습니다. 공개 화면은 가상 사용자와 테스트 기록으로 구성했습니다. 얼굴은 AI로 생성한 예시 사진입니다.',
   screens:[
-   ['door','잠금 제어','잠금 상태를 확인하고 원격으로 제어합니다','상단에 잠금 상태와 마지막 활동 시각을 표시합니다. 열기와 잠금 버튼으로 장치를 제어하고, 아래 메뉴에서 최근 출입과 침입 감지 내역을 확인합니다.'],
+   ['door','잠금 제어','잠금 상태를 확인하고 원격으로 제어합니다','라즈베리파이에서 실행되는 Flask 서버가 웹의 열림·잠금 요청을 받아 서보 모터를 제어합니다. 마지막 작동 시각과 잠금 상태도 화면에서 확인할 수 있습니다.'],
    ['register','신규 등록','카메라 앞에서 얼굴을 등록합니다','관리자가 ID와 이름을 입력하고 등록 버튼을 누르면 3초 뒤 카메라가 촬영합니다. 등록한 사진은 사용자 관리에서 확인하고 다시 찍을 수 있습니다.'],
    ['enrolled','등록 사진','일반 사진과 마스크 사진을 따로 관리합니다','사용자 목록에서 큰 사진을 누르면 일반 등록 사진이, 작은 사진을 누르면 마스크 착용 사진이 열립니다. 여기서는 데모 A의 두 확인 화면을 나란히 배치했습니다.','AI로 만든 가상 인물 · 등록 화면 예시'],
-   ['users','사용자 관리','등록한 얼굴과 최근 출입을 확인합니다','데모 A는 일반 사진과 마스크 사진을 모두 등록했습니다. 데모 B는 일반 사진만 등록해 마스크 사진을 추가할 수 있습니다.','AI로 만든 가상 인물 · 예시 출입 기록'],
+   ['users','사용자 관리','등록한 얼굴과 최근 출입을 확인합니다','등록 사진 수와 마스크 사진 유무, 최근 출입 시각을 사용자별로 모았습니다. 빠진 사진만 추가하거나 기존 사진을 다시 찍을 수 있습니다.','AI로 만든 가상 인물 · 예시 출입 기록'],
    ['log','출입 기록','얼굴 인식과 원격 열림을 구분합니다','출입 시각과 사용자, 문이 열린 방식을 SQLite에 기록합니다. 같은 날의 기록에서도 자동 인식으로 통과했는지 관리자가 원격으로 열었는지 구분할 수 있습니다.'],
-   ['stats','출입 통계','출입 횟수와 침입 시도를 나눠 봅니다','위쪽은 오늘의 출입 건수와 등록 인원, 아래쪽은 사용자별 출입 횟수와 최근 12시간의 침입 시도입니다. 감지 기록이 몰린 시간은 막대 길이로 비교합니다.']
+   ['stats','출입 통계','출입 횟수와 침입 시도를 나눠 봅니다','SQLite의 기록을 사용자와 시간대별로 집계합니다. 최근 12시간 동안 침입 시도가 몰린 시간대를 그래프로 확인할 수 있습니다.']
   ],
   note:'라즈베리파이와 카메라, 서보 모터를 연결한 환경에서는 얼굴 인식과 마스크 대응, 사진을 이용한 위장 시도 판별도 함께 다뤘습니다.'
  },
  {
   title:'MUHO-LOL',repo:'lol-analyzer',art:'lol',color:'#dce1fc',group:[1,3],
-  desc:'두 소환사의 최근 전적과 챔피언별 성적을 나란히 비교합니다.',
+  desc:'두 소환사의 최근 10경기를 챔피언과 포지션별로 집계했습니다. 첫 검색 결과를 유지해 두 사람의 승률과 전적을 한 화면에서 비교합니다.',
   tags:['JavaScript','Express','Node.js'],
-  context:'전체 랭크가 비슷해도 최근 활약한 챔피언과 주로 플레이한 포지션은 다릅니다. 검색부터 두 사람의 전적 비교까지 한 화면에서 이어지도록 만들었습니다. 아래 전적은 가상 소환사의 예시입니다.',
+  context:'전체 랭크가 비슷해도 최근 활약한 챔피언과 주로 플레이한 포지션은 다릅니다. 검색부터 두 사람의 전적 비교까지 한 화면에서 이어지도록 만들었습니다. 공개 전적은 가상 소환사의 예시입니다.',
   screens:[
    ['profile','검색 결과','소환사의 랭크와 연승 기록을 확인합니다','소환사명과 태그를 검색하면 프로필 아이콘 옆에 레벨과 연승 기록이 나타납니다. 솔로 랭크와 자유 랭크의 티어, 승패, LP를 나란히 표시합니다.','가상 소환사 예시'],
    ['recent','최근 10경기','승률을 챔피언과 포지션별로 나눠 봅니다','맨 위의 경기 카드에는 승패와 킬·데스·어시스트가 표시됩니다. 예시 소환사는 최근 10경기 중 6승을 기록했고, 가장 많이 선택한 아리로는 4경기 중 3승을 거뒀습니다.'],
@@ -59,7 +59,7 @@ const projects = [
  },
  {
   title:'Draw AI Studio',repo:'Draw-Ai-studio',art:'studio',color:'#eee4ff',group:[2,1],
-  desc:'참고 사진과 포즈를 조합해 로컬 이미지 생성 지시문을 만듭니다.',
+  desc:'사진과 포즈, 스타일 강도를 조합해 이미지 생성 지시문을 만드는 도구입니다. 모델을 실행하기 전에 입력값이 어떻게 반영되는지 확인할 수 있습니다.',
   tags:['Node.js','ComfyUI','SDXL'],
   context:'인물의 특징을 유지하면서 피규어처럼 표현할 수 있는지 실험했습니다. 여기서는 직접 그린 컴퓨터 픽셀 아트를 입력해 모델 연결 전의 설정과 지시문을 보여줍니다.',
   screens:[
@@ -73,28 +73,72 @@ const projects = [
 const $ = s=>document.querySelector(s);
 const icon='<svg class="sm"><use href="#out"/></svg>';
 const details=$('dialog'),zoom=$('#zoom');
+const evidence={
+ rover:['5인 팀 · 모터 제어 및 ROS 연동','주행 영상 31초','제작 가이드','ros-indoor-rover/blob/main/docs/BUILD.md'],
+ trade:['데이터 처리 · 거래 재생','모의매매 시연','테스트 코드 10건','stock-strategy-lab/tree/main/test'],
+ door:['IoT · 웹 서비스','관리 화면 보기','제어 코드','rasberry/blob/main/final_doorlock.py'],
+ lol:['API 연동 · 데이터 분석','전적 비교','소스 코드','lol-analyzer'],
+ studio:['이미지 생성 도구 · 프로토타입','설정 화면','소스 코드','Draw-Ai-studio']
+};
 const source=id=>id==='flow'?'assets/flow.svg':'assets/'+id+(['rover','path','sensors','motors','drive'].includes(id)?'.jpg':'.webp');
 const shot=([id,label])=>{
  const alt={users:'가상 사용자 두 명의 얼굴 사진과 등록 상태',enrolled:'데모 A의 일반 등록 사진과 마스크 착용 사진을 나란히 보여주는 예시'};
  const version=['users','register'].includes(id)?'?v=5':'';
  return `<img src="${source(id)}${version}" alt="${alt[id]||label}">`;
 };
+let stopPreview=()=>{};
+function attachPreview(el){
+ const video=el.querySelector('.reel');
+ if(!video)return;
+ const toggle=el.querySelector('.preview-toggle');
+ const prefs=matchMedia('(prefers-reduced-motion: reduce)');
+ let visible=false,enabled=!prefs.matches&&!navigator.connection?.saveData;
+ const update=()=>{
+  if(visible&&enabled&&!document.hidden&&!details.open){
+    video.muted=true;
+    video.play().catch(e=>{if(e.name!=='AbortError'){enabled=false;paint()}});
+  }else video.pause();
+ };
+ const paint=()=>{
+   const playing=!video.paused;
+   if(playing)video.classList.add("loaded");
+   toggle.setAttribute('aria-label',playing?'주행 미리보기 일시정지':'주행 미리보기 재생');
+   toggle.textContent=playing?'Ⅱ':'▶';
+   el.classList.toggle('playing',playing);
+ };
+ video.onplaying=video.onpause=paint;
+ video.onerror=()=>{toggle.hidden=true;video.hidden=true};
+ toggle.onclick=()=>{enabled=video.paused;update()};
+ const observer=new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.25;update()},{threshold:[0,.25]});
+ observer.observe(video);
+ const change=()=>{enabled=!prefs.matches;update()};
+ prefs.addEventListener('change',change);
+ const modalObserver=new MutationObserver(update);
+ modalObserver.observe(details,{attributes:true,attributeFilter:['open']});
+ document.addEventListener('visibilitychange',update);
+ stopPreview=()=>{video.pause();observer.disconnect();modalObserver.disconnect();prefs.removeEventListener('change',change);document.removeEventListener('visibilitychange',update)};
+}
 function cover(p){
  const ids={trade:['dashboard'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['rover']};
  const photos=ids[p.art].map(id=>shot(p.screens.find(s=>s[0]===id))).join('');
- return `<div class="preview ${p.art}" style="--tone:${p.color}">${photos}</div>`;
+ const reel=p.art==='rover'?'<video class="reel" muted loop playsinline aria-hidden="true" preload="none" src="assets/rover-preview.mp4"></video><span class="reel-tag">주행 실험 · 4배속</span><button class="preview-toggle" aria-label="주행 미리보기 재생">▶</button>':'';
+ return `<div class="preview ${p.art}" style="--tone:${p.color}">${photos}${reel}</div>`;
 }
 function tags(p){return '<div class="tags">'+p.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>';}
 function render(filter=0){
  const list=projects.filter(p=>!filter||p.group.includes(filter));
  $('#count').textContent=String(list.length).padStart(2,'0');
+ stopPreview();stopPreview=()=>{};
  $('#cards').replaceChildren();
  for(const p of list){
    const el=document.createElement('article');
    el.className='card '+p.art;
-   el.innerHTML=cover(p)+`<div class="body">${p.art==='rover'?'<strong class="highlight">팀 프로젝트　·　주행 영상 0:31</strong>':''}<h3><button aria-haspopup="dialog">${p.title}<span aria-hidden="true">↗</span></button></h3><p>${p.desc}</p>${tags(p)}</div>`;
-   el.querySelector('button').onclick=()=>{location.hash=p.art};
+   const [focus,action,proof,path]=evidence[p.art];
+   el.innerHTML=cover(p)+`<div class="body"><strong class="highlight">${focus}</strong><h3><button aria-haspopup="dialog">${p.title}<span aria-hidden="true">↗</span></button></h3><p>${p.desc}</p>${tags(p)}
+   <div class="proof"><a href="${p.demo||'#'+p.art}" ${p.demo?'target="_blank" rel="noopener"':''}>${action} ${icon}</a><a href="https://github.com/chmuho/${path}" target="_blank" rel="noopener">${proof} ${icon}</a></div></div>`;
+   el.querySelector('h3 button').onclick=()=>{location.hash=p.art};
    $('#cards').append(el);
+   if(p.art==='rover')attachPreview(el);
  }
 }
 function show(p){
@@ -111,7 +155,7 @@ function show(p){
   </div>
   <div class="switch" role="group" aria-label="기능 선택">${tabs}</div>
   <div id="panel" aria-live="polite"></div>
-  <div class="more"><details><summary>개발 배경과 구현 범위</summary>
+  <div class="more"><details><summary>개발 과정 및 구현 범위</summary>
    <p>${p.context}</p><p>${p.note}</p>${tags(p)}</details>
    <div class="pager"><button aria-label="이전 화면">←</button><output></output><button aria-label="다음 화면">→</button></div>
   </div>
