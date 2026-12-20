@@ -152,7 +152,7 @@ const projects = [
   },
   screens:[
    ['studio','작업 화면','참고 이미지와 변환 모드를 선택합니다','왼쪽에 컴퓨터 픽셀 아트를 올리고 피규어 모드를 선택했습니다. 지금은 모델을 연결하기 전이라 오른쪽 아래에서 생성 지시문을 먼저 확인할 수 있습니다.'],
-   ['settings','변환 설정','원본을 얼마나 유지할지 조절합니다','피규어 제품샷 스타일을 선택하고 현실감과 원본 유지 강도를 따로 조절합니다. 추가 요청란에는 웃는 표정과 화분처럼 결과에서도 유지하고 싶은 요소를 적었습니다.'],
+   ['settings','변환 설정','이미지 스타일과 유지할 요소를 정합니다','피규어 제품샷 스타일을 선택했습니다. 추가 요청란에 웃는 표정과 화분을 적어 변환 후에도 남기고 싶은 요소를 지정했습니다.'],
    ['prompt','지시문 확인','선택한 설정이 한 문단으로 정리됩니다','피규어의 재질과 조명, 원본에서 유지할 특징이 영문 지시문에 어떻게 반영됐는지 확인하고 복사할 수 있습니다.']
   ],
   note:'공개 예시에는 직접 그린 픽셀 아트를 사용했습니다. 화면은 모델 실행 전의 설정과 지시문까지 보여줍니다.'
@@ -236,13 +236,17 @@ function render(filter=0){
    el.className='card '+p.art;
    const [focus,action,proof,path]=evidence[p.art];
    el.innerHTML=cover(p)+`<div class="body"><strong class="highlight">${focus}</strong><h3><button aria-haspopup="dialog">${p.title}<span aria-hidden="true">↗</span></button></h3><p>${p.desc}</p>${tags(p)}
-   <div class="proof"><a href="${p.demo||'#'+p.art}" ${p.demo?'target="_blank" rel="noopener"':''}>${action} ${icon}</a><a href="https://github.com/chmuho/${path}" target="_blank" rel="noopener">${proof} ${icon}</a></div></div>`;
+   <div class="proof"><a href="${p.demo||'#'+p.art}" ${p.demo?'target="_blank" rel="noopener"':''}>${action} ${icon}</a><a class="design-link" href="#${p.art}/design" aria-label="${p.title} 기술 설계">기술 설계</a><a href="https://github.com/chmuho/${path}" target="_blank" rel="noopener">${proof} ${icon}</a></div></div>`;
    el.querySelector('h3 button').onclick=()=>{location.hash=p.art};
    $('#cards').append(el);
    if(p.art==='rover')attachPreview(el);
  }
 }
-function show(p){
+function show(p,designMode=false){
+ const same=details.open && details.dataset.project===p.art;
+ if(!same){details.dataset.screen='0';details.dataset.example='0'}
+ details.querySelector('video')?.pause();
+ details.onkeydown=null;
  details.dataset.project=p.art;
  const repo='https://github.com/chmuho/'+p.repo;
  const study=p.study;
@@ -253,16 +257,18 @@ function show(p){
    <div class="actions">
     ${p.art==='rover'?link(repo+'/blob/main/docs/BUILD.md','제작 가이드','primary'):''}
     ${p.demo?link(p.demo,'시연하기','primary'):''}
+    <a class="view-toggle secondary" href="#${p.art}${designMode?'':'/design'}">${designMode?'← 기능 화면':'기술 설계'}</a>
     <button class="jump-case secondary" aria-controls="case-title">개발 과정 ↓</button>
     ${link(repo,'GitHub')}
    </div>
   </div>
+  ${designMode?'<section class="engineering" aria-labelledby="design-question"></section>':`
   <div class="switch" role="group" aria-label="기능 선택">${tabs}</div>
   <div id="panel" aria-live="polite"></div>
   <div class="more">
    ${tags(p)}
    <div class="pager"><button aria-label="이전 화면">←</button><output></output><button aria-label="다음 화면"><span></span> →</button></div>
-  </div>
+  </div>`}
   <section class="case-study" aria-labelledby="case-title">
    <div class="case-header"><h3 id="case-title" tabindex="-1">${study.title}</h3>
     ${link(repo+'/'+study.proof[1],study.proof[0],'code-link')}</div>
@@ -275,14 +281,31 @@ function show(p){
   </section>
  </div>`;
  const buttons=[...details.querySelectorAll('.switch button')];
+ $('.view-toggle').onclick=e=>{
+   if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   history.replaceState(null,'',e.currentTarget.href);
+   route();
+ };
  $('.jump-case').onclick=()=>{
    $('#case-title').focus({preventScroll:true});
    $('.case-study').scrollIntoView({block:'start',behavior:'instant'});
  };
+ function openView(){
+   if(!details.open)details.showModal();
+   details.scrollTop=0;
+   if(same) $('.view-toggle').focus({preventScroll:true});
+ }
+ if(designMode){
+   renderDesign($('.engineering'),projectDesigns[p.art],repo,link,details);
+   openView();
+   return;
+ }
  const panel=$('#panel');
  let index=0;
  function select(i){
    index=(i+buttons.length)%buttons.length;
+   details.dataset.screen=String(index);
    buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',index===j));
    $('.pager output').textContent=(index+1)+' / '+buttons.length;
    const next=index+1===buttons.length?'처음으로':p.screens[index+1][1];
@@ -330,19 +353,21 @@ function show(p){
    select(index+(e.key==='ArrowRight'?1:-1));
    if(e.target.closest('.switch'))buttons[index].focus();
  };
- select(0);
- if(!details.open)details.showModal();
- details.scrollTop=0;
+ select(Number(details.dataset.screen));
+ openView();
+}
+function projectAtHash(){
+ return projects.find(p=>location.hash==='#'+p.art || location.hash==='#'+p.art+'/design');
 }
 function route(){
- const p=projects.find(item=>'#'+item.art===location.hash);
- if(p)show(p);
+ const p=projectAtHash();
+ if(p)show(p,location.hash.endsWith('/design'));
  else if(details.open)details.close();
 }
 details.onclose=()=>{
  if(details.open)return;
  details.querySelector('video')?.pause();$('#detail').replaceChildren();details.onkeydown=null;
- const current=projects.find(p=>'#'+p.art===location.hash);
+ const current=projectAtHash();
  if(current&&current.art===details.dataset.project){
   history.replaceState(null,'',location.pathname+location.search+'#projects');
   const button=$('.card.'+current.art+' h3 button');
