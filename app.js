@@ -5,7 +5,7 @@ const projects = [
   tags:['ROS','SLAM','C++','Arduino'],
   context:'주행 중에 길이 막혀도 목적지까지 갈 수 있도록 팀과 함께 센서, 지도 작성, 경로 계획, 차량 제어를 하나의 시스템으로 연결했습니다. 실제 차량에 명령을 보낼 때는 전진과 후진에서 회전 방향이 어떻게 달라지는지 확인하며 제어 코드를 다듬었습니다.',
   screens:[
-   ['drive','주행 영상','주행 중에 나타난 장애물을 피합니다','차 앞에 상자를 놓으면 차가 방향을 바꿔 돌아갑니다. 두 번째 실험에서는 여러 상자 사이로 통과할 수 있는 길을 찾습니다.','실제 주행 영상 · 4배속 · 무음'],
+   ['drive','주행 영상','주행 중에 나타난 장애물을 피합니다','차 앞에 상자를 놓으면 차가 방향을 바꿔 돌아갑니다. 두 번째 실험에서는 앞쪽 두 상자 사이를 통과한 뒤 세 번째 상자 옆으로 방향을 전환합니다.','주행 실험'],
    ['rover','차체 구조','센서와 구동부를 두 층으로 나눴습니다','위층의 라즈베리파이는 센서 데이터를 받아 주변 지도를 만들고 이동 경로를 계산합니다. 아래층의 아두이노는 이동 명령에 맞춰 네 바퀴를 구동합니다.','Raspberry Pi · Arduino Mega 2560'],
    ['sensors','센서 연결','벽까지의 거리와 차체의 회전을 함께 읽습니다','LD06 라이다가 주변을 한 바퀴 훑어 거리를 재고, MPU-9250은 가속도와 회전 속도를 측정합니다. 차체 중심에서 센서가 얼마나 떨어져 있는지 URDF에 기록했습니다.','LD06 · UART　 /　 MPU-9250 · I²C'],
    ['flow','ROS 지도 작성','로봇이 이동하면서 지도를 채웁니다','Cartographer가 라이다로 읽은 벽의 형태를 직전 관측과 맞추고 관성 센서로 움직임을 추정합니다. 그 결과를 한 칸이 5cm인 지도로 표시합니다.','재현용 ROS 노드 구성도'],
@@ -74,7 +74,7 @@ const $ = s=>document.querySelector(s);
 const icon='<svg class="sm"><use href="#out"/></svg>';
 const details=$('dialog'),zoom=$('#zoom');
 const evidence={
- rover:['자율주행 · 팀 프로젝트','주행 영상 31초','제작 가이드','ros-indoor-rover/blob/main/docs/BUILD.md'],
+ rover:['자율주행 · 팀 프로젝트','주행 실험','제작 가이드','ros-indoor-rover/blob/main/docs/BUILD.md'],
  trade:['데이터 처리 · 거래 재생','모의매매 시연','테스트 코드 10건','stock-strategy-lab/tree/main/test'],
  door:['IoT · 웹 서비스','관리 화면 보기','제어 코드','rasberry/blob/main/final_doorlock.py'],
  lol:['API 연동 · 데이터 분석','검색 과정 보기','소스 코드','lol-analyzer'],
@@ -121,7 +121,7 @@ function attachPreview(el){
 function cover(p){
  const ids={trade:['dashboard'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['drive']};
  const photos=ids[p.art].map(id=>shot(p.screens.find(s=>s[0]===id))).join('');
- const reel=p.art==='rover'?'<video class="reel" muted loop playsinline aria-hidden="true" preload="none" src="assets/rover-preview.mp4?v=9"></video><span class="reel-tag">주행 실험 · 6배속</span><button class="preview-toggle" aria-label="주행 미리보기 재생">▶</button>':'';
+ const reel=p.art==='rover'?'<video class="reel" muted loop playsinline aria-hidden="true" preload="none" src="assets/rover-preview.mp4?v=11"></video><span class="reel-tag">주행 실험</span><button class="preview-toggle" aria-label="주행 미리보기 재생">▶</button>':'';
  return `<div class="preview ${p.art}" style="--tone:${p.color}">${photos}${reel}</div>`;
 }
 function tags(p){return '<div class="tags">'+p.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>';}
@@ -175,7 +175,7 @@ function show(p){
    const [id,label,title,desc,note]=screen;
    const video=panel.querySelector('video');
    if(video)video.pause();
-   const media=id==='drive'?`<video controls playsinline muted preload="metadata" poster="${source(id)}?v=9" aria-label="실내에서 상자를 피하고 통과하는 차량, 소리 없음" src="assets/drive.mp4?v=9"></video>`:
+   const media=id==='drive'?`<video controls playsinline muted preload="metadata" poster="${source(id)}?v=9" aria-label="실내에서 상자를 피하고 통과하는 차량, 소리 없음" src="assets/drive.mp4?v=11"></video>`:
      `<button class="shot" aria-label="${label} 화면 확대">${shot(screen)}<span>확대 ↗</span></button>`;
    panel.innerHTML=`<section class="feature"><div class="stage">${media}</div>
     <div class="story"><strong>${String(index+1).padStart(2,'0')}　${label}</strong>
