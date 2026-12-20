@@ -224,7 +224,7 @@ h1{margin:16px 0}
 .copy p{max-width:35em;font-size:clamp(16px,1.35vw,18px);text-wrap:balance}
 #skills{border-top:0;border-bottom:1px solid var(--line)}
 .tech,.certs{display:grid;grid-template-columns:110px 1fr;gap:3%;align-items:center;padding:21px 0}
-.tech{border-bottom:1px solid var(--line)}
+.certs{border-bottom:1px solid var(--line)}
 .tech h2,.certs h2{font-size:22px;letter-spacing:-.04em}
 .tech dl{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0}
 .tech dd{font-weight:600;font-size:clamp(14px,1.22vw,16px);margin:2px 0 0;letter-spacing:0;line-height:1.4}
