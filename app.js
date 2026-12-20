@@ -3,7 +3,13 @@ const projects = [
   title:'ROS 실내 자율주행차',repo:'ros-indoor-rover',art:'rover',color:'#e2ebff',group:[2],
   desc:'목적지를 지정하면 라이다로 실내 지도를 그리며 이동합니다. 가던 길에 상자가 놓이면 주변의 빈 공간을 찾아 돌아갑니다.',
   tags:['ROS','SLAM','C++','Arduino'],
-  context:'주행 중에 길이 막혀도 목적지까지 갈 수 있도록 팀과 함께 센서, 지도 작성, 경로 계획, 차량 제어를 하나의 시스템으로 연결했습니다. 실제 차량에 명령을 보낼 때는 전진과 후진에서 회전 방향이 어떻게 달라지는지 확인하며 제어 코드를 다듬었습니다.',
+  study:{
+   title:'후진할 때도 의도한 방향으로 회전하려면?',
+   problem:'좁은 길에서 차가 뒤로 빠질 때는 전진할 때와 반대쪽 바퀴를 더 빠르게 돌려야 같은 방향으로 회전합니다.',
+   action:'팀과 함께 ROS의 경로 계획과 모터 제어를 연결했습니다. 아두이노에서는 전진·후진·제자리 회전을 구분해 좌우 바퀴의 속도를 정했습니다.',
+   result:'최종 코드에서 후진할 때 좌우 제어가 바뀌는 부분을 확인할 수 있습니다. 영상 16초부터는 상자 사이를 지나는 실차 주행을 담았습니다.',
+   proof:['좌우 바퀴 제어 코드','blob/main/arduino/research_final_ros_final/research_final_ros_final.ino#L64-L85']
+  },
   screens:[
    ['drive','주행 영상','주행 중에 나타난 장애물을 피합니다','차 앞에 상자를 놓으면 차가 방향을 바꿔 돌아갑니다. 두 번째 실험에서는 앞쪽 두 상자 사이를 통과한 뒤 세 번째 상자 옆으로 방향을 전환합니다.','주행 실험'],
    ['rover','차체 구조','센서와 구동부를 두 층으로 나눴습니다','위층의 라즈베리파이는 센서 데이터를 받아 주변 지도를 만들고 이동 경로를 계산합니다. 아래층의 아두이노는 이동 명령에 맞춰 네 바퀴를 구동합니다.','Raspberry Pi · Arduino Mega 2560'],
@@ -18,7 +24,13 @@ const projects = [
   title:'주식 분석과 자동 모의매매',repo:'stock-strategy-lab',art:'trade',color:'#dce9ff',group:[1,3],
   desc:'여러 종목을 동시에 살피며 조건에 맞는 순간을 포착합니다. 장이 끝나면 차트에서 매매 근거와 모의 체결 가격, 비용을 뺀 손익을 함께 확인할 수 있습니다.',
   tags:['Python','JavaScript','Node.js','Canvas'],
-  context:'한 종목을 살펴보는 동안 다른 종목이 조건에 들어오는 순간을 놓쳤습니다. 장중 감시를 자동화한 뒤에는 매수 근거와 매도 결과를 연결하는 데 집중했습니다.',
+  study:{
+   title:'수익이 나던 거래가 왜 손실로 끝났을까?',
+   problem:'목표가에 팔면 같은 종목을 더 비싸게 다시 사는 일이 생겼습니다. 매도를 늦추면 한때 이익이었던 거래가 손실로 끝나기도 했습니다.',
+   action:'매수 신호와 체결 시각을 따로 기록하고, 보유 중 예상 손익과 매도 후 순손익을 1분씩 비교할 수 있게 했습니다.',
+   result:'같은 가격에 산 두 사례에서 손익이 갈리는 시점을 확인할 수 있습니다. 신호 이전 체결 제외, 거래 시간 판정 등 단위 테스트 10건을 통과했습니다.',
+   proof:['체결 시점 테스트','blob/main/test/entry-quality.test.js#L21-L28']
+  },
   screens:[
    ['analysis','초기 버전','처음에는 관심 종목을 직접 골랐습니다','투자금을 입력하면 종목별 위험도와 거래량, 예상 세후 손익을 비교하는 도구로 시작했습니다. 한 종목을 살피다가 다른 종목의 움직임을 놓치는 일이 생겨 장중 감시 기능을 추가했습니다.','개인 투자 분석 도우미 · 예시 가격'],
    ['dashboard','대시보드','매수 조건을 통과한 이유가 차트 옆에 남습니다','서버가 장중 후보를 갱신하고 1분 동안의 거래가 끝날 때마다 조건을 확인합니다. 화면 속 종목은 거래량이 평균의 1.8배로 늘며 직전 고점을 넘었습니다. B는 다음 분에 모의 매수한 위치입니다.','대시보드 · 가상 종목과 예시 조건'],
@@ -33,7 +45,13 @@ const projects = [
   title:'얼굴 인식 스마트 도어락',repo:'rasberry',art:'door',color:'#d5f6e9',group:[2,1],
   desc:'등록된 얼굴을 인식하면 문이 열립니다. 관리자는 웹에서 문을 열거나 잠그고, 얼굴 인식과 원격 제어 기록을 구분해 볼 수 있습니다.',
   tags:['Python','Raspberry Pi','Flask','SQLite'],
-  context:'문 앞의 카메라, 잠금장치와 관리자 화면을 연결했습니다. 공개 화면은 가상 사용자와 테스트 기록으로 구성했습니다. 얼굴은 AI로 생성한 예시 사진입니다.',
+  study:{
+   title:'마스크를 쓴 얼굴은 어떻게 비교할까?',
+   problem:'마스크가 코와 입을 가리면 일반 등록 사진과 같은 범위의 얼굴 정보를 비교하기 어렵습니다.',
+   action:'일반 사진과 마스크 사진을 따로 등록합니다. 마스크를 감지하면 눈 주변을 포함한 얼굴 윗부분에서 특징을 추출해 마스크 등록 정보와 비교합니다.',
+   result:'관리자는 빠진 사진만 다시 등록할 수 있습니다. 사진을 이용한 위장 시도도 별도로 검사하고, 인증에 실패하면 원인을 출입 기록에 남깁니다.',
+   proof:['마스크 인식 코드','blob/main/final_doorlock.py#L391-L431']
+  },
   screens:[
    ['door','잠금 제어','잠금 상태를 확인하고 원격으로 제어합니다','라즈베리파이에서 실행되는 Flask 서버가 웹의 열림·잠금 요청을 받아 서보 모터를 제어합니다. 마지막 작동 시각과 잠금 상태도 화면에서 확인할 수 있습니다.'],
    ['register','신규 등록','카메라 앞에서 얼굴을 등록합니다','관리자가 ID와 이름을 입력하고 등록 버튼을 누르면 3초 뒤 카메라가 촬영합니다. 등록한 사진은 사용자 관리에서 확인하고 다시 찍을 수 있습니다.'],
@@ -42,32 +60,44 @@ const projects = [
    ['log','출입 기록','얼굴 인식과 원격 열림을 구분합니다','출입 시각과 사용자, 문이 열린 방식을 SQLite에 기록합니다. 같은 날의 기록에서도 자동 인식으로 통과했는지 관리자가 원격으로 열었는지 구분할 수 있습니다.'],
    ['stats','출입 통계','출입 횟수와 침입 시도를 나눠 봅니다','SQLite의 기록을 사용자와 시간대별로 집계합니다. 최근 12시간 동안 침입 시도가 몰린 시간대를 그래프로 확인할 수 있습니다.']
   ],
-  note:'라즈베리파이와 카메라, 서보 모터를 연결한 환경에서는 얼굴 인식과 마스크 대응, 사진을 이용한 위장 시도 판별도 함께 다뤘습니다.'
+  note:'공개 화면에는 가상 사용자와 예시 기록을 사용했습니다. 등록 사진은 AI로 만든 가상 인물입니다.'
  },
  {
   title:'MUHO-LOL',repo:'lol-analyzer',art:'lol',color:'#dce1fc',group:[1,3],
   desc:'소환사를 검색하면 최근 10경기를 챔피언과 포지션별로 정리합니다. 첫 검색 결과를 그대로 두고 다른 소환사의 전적과 비교할 수 있습니다.',
   tags:['JavaScript','Express','Node.js'],
-  context:'전체 랭크가 비슷해도 최근 활약한 챔피언과 주로 플레이한 포지션은 다릅니다. 검색부터 두 사람의 전적 비교까지 한 화면에서 이어지도록 만들었습니다. 공개 전적은 가상 소환사의 예시입니다.',
+  study:{
+   title:'같은 경기의 반복 조회를 어떻게 줄일까?',
+   problem:'소환사 한 명을 검색해도 계정, 랭크, 최근 경기 목록과 각 경기의 상세 정보를 따로 요청해야 합니다.',
+   action:'Express 서버에서 요청 주소별로 응답을 저장했습니다. 계정 정보는 5분, 이미 끝난 경기의 상세 정보는 30분 동안 재사용합니다.',
+   result:'유효 시간 안에 같은 경기를 조회하면 API를 다시 호출하지 않습니다. 한 경기의 조회가 실패해도 서버는 나머지 경기 데이터를 반환합니다.',
+   proof:['경기 조회 코드','blob/main/server.js#L1005-L1035']
+  },
   screens:[
    ['lol','검색 홈','소환사 이름과 태그로 검색합니다','이름과 태그를 입력하면 해당 소환사의 전적을 불러옵니다. 자주 찾는 소환사는 즐겨찾기에 저장해 다음에 바로 열 수 있습니다.','화면 예시 · 가상 소환사 무호 데모#TEST'],
    ['profile','검색 결과','두 가지 랭크를 한눈에 확인합니다','무호 데모는 현재 3연승 중입니다. 프로필 아래에서 솔로 랭크와 자유 랭크의 등급, 승패, 리그 포인트를 나란히 확인할 수 있습니다.'],
    ['recent','최근 10경기','최근 6승 중 3승은 아리로 거뒀습니다','최근 10경기를 챔피언별로 나누면 가장 자주 선택한 아리의 전적은 3승 1패입니다. 오른쪽에서는 포지션별 경기 수와 승률도 비교할 수 있습니다.'],
    ['compare','소환사 비교','다른 소환사의 전적을 옆에 불러옵니다','비교할 소환사로 Guest#TEST를 추가하면 두 사람의 랭크와 최근 승률, 평균 KDA가 한 화면에 나옵니다. 두 검색 결과를 번갈아 열 필요가 없습니다.']
   ],
-  note:'Express에서 소환사 조회와 챔피언 통계, 룬 정보 요청을 분리했습니다. 게임 관련 이미지와 명칭은 Riot Games에 귀속됩니다.'
+  note:'공개 화면은 가상 소환사의 예시입니다. 게임 관련 이미지와 명칭은 Riot Games에 귀속됩니다.'
  },
  {
   title:'Draw AI Studio',repo:'Draw-Ai-studio',art:'studio',color:'#eee4ff',group:[2,1],
   desc:'사진과 포즈, 스타일 강도를 조합해 이미지 생성 지시문을 만드는 도구입니다. 모델을 실행하기 전에 입력값이 어떻게 반영되는지 확인할 수 있습니다.',
   tags:['Node.js','ComfyUI','SDXL'],
-  context:'인물의 특징을 유지하면서 피규어처럼 표현할 수 있는지 실험했습니다. 여기서는 직접 그린 컴퓨터 픽셀 아트를 입력해 모델 연결 전의 설정과 지시문을 보여줍니다.',
+  study:{
+   title:'원본의 특징과 피규어 질감을 함께 살릴 수 있을까?',
+   problem:'원본을 강하게 반영하면 사진의 구도가 그대로 남고, 변환을 강하게 적용하면 얼굴과 옷의 특징이 달라졌습니다.',
+   action:'SDXL에 피규어 스타일을 적용해 실험했습니다. 원본 유지 강도와 원하는 질감을 따로 설정하고 생성 전에 지시문을 확인하도록 했습니다.',
+   result:'생성 전 설정을 비교할 수 있게 됐습니다. 기본 모델 구성에서는 얼굴 특징과 피규어 질감을 동시에 유지하기 어려웠습니다.',
+   proof:['실험 조건과 한계','blob/main/README.md#한계점']
+  },
   screens:[
    ['studio','작업 화면','참고 이미지와 변환 모드를 선택합니다','왼쪽에 컴퓨터 픽셀 아트를 올리고 피규어 모드를 선택했습니다. 지금은 모델을 연결하기 전이라 오른쪽 아래에서 생성 지시문을 먼저 확인할 수 있습니다.'],
    ['settings','변환 설정','원본을 얼마나 유지할지 조절합니다','피규어 제품샷 스타일을 선택하고 현실감과 원본 유지 강도를 따로 조절합니다. 추가 요청란에는 웃는 표정과 화분처럼 결과에서도 유지하고 싶은 요소를 적었습니다.'],
    ['prompt','지시문 확인','선택한 설정이 한 문단으로 정리됩니다','피규어의 재질과 조명, 원본에서 유지할 특징이 영문 지시문에 어떻게 반영됐는지 확인하고 복사할 수 있습니다.']
   ],
-  note:'기본 이미지 변환 방식에서는 얼굴의 특징과 피규어 질감을 동시에 유지하기 어려웠습니다. 저장소에 실험 조건과 한계를 정리했습니다.'
+  note:'공개 예시에는 직접 그린 픽셀 아트를 사용했습니다. 화면은 모델 실행 전의 설정과 지시문까지 보여줍니다.'
  }
 ];
 const $ = s=>document.querySelector(s);
@@ -75,10 +105,10 @@ const icon='<svg class="sm"><use href="#out"/></svg>';
 const details=$('dialog'),zoom=$('#zoom');
 const evidence={
  rover:['자율주행 · 팀 프로젝트','주행 실험','제작 가이드','ros-indoor-rover/blob/main/docs/BUILD.md'],
- trade:['데이터 처리 · 거래 재생','모의매매 시연','테스트 코드 10건','stock-strategy-lab/tree/main/test'],
+ trade:['데이터 처리 · 거래 재생','모의매매 시연','단위 테스트 10건','stock-strategy-lab/tree/main/test'],
  door:['IoT · 웹 서비스','관리 화면 보기','제어 코드','rasberry/blob/main/final_doorlock.py'],
- lol:['API 연동 · 데이터 분석','검색 과정 보기','소스 코드','lol-analyzer'],
- studio:['이미지 생성 도구 · 프로토타입','작업 과정 보기','소스 코드','Draw-Ai-studio']
+ lol:['API 연동 · 데이터 분석','검색 과정 보기','캐시 구현','lol-analyzer/blob/main/server.js#L19-L69'],
+ studio:['이미지 생성 도구 · 프로토타입','작업 과정 보기','실험 기록','Draw-Ai-studio#한계점']
 };
 const source=id=>id==='flow'?'assets/flow.svg':'assets/'+id+(['rover','path','sensors','motors','drive'].includes(id)?'.jpg':'.webp');
 const shot=([id,label])=>{
@@ -143,24 +173,40 @@ function render(filter=0){
 }
 function show(p){
  const repo='https://github.com/chmuho/'+p.repo;
+ const study=p.study;
  const tabs=p.screens.map(s=>`<button aria-controls="panel">${s[1]}</button>`).join('');
  const link=(url,label,kind='secondary')=>`<a class="${kind}" href="${url}" target="_blank" rel="noopener">${label} ${icon}</a>`;
  $('#detail').innerHTML=`<div class="body">
   <div class="project-head"><h2 id="heading">${p.title}</h2>
    <div class="actions">
     ${p.art==='rover'?link(repo+'/blob/main/docs/BUILD.md','제작 가이드','primary'):''}
-    ${p.demo?link(p.demo,'시연하기','primary')+link('https://github.com/chmuho/stock-analysis-app','초기 코드'):''}
+    ${p.demo?link(p.demo,'시연하기','primary'):''}
+    <button class="jump-case secondary" aria-controls="case-title">개발 과정 ↓</button>
     ${link(repo,'GitHub')}
    </div>
   </div>
   <div class="switch" role="group" aria-label="기능 선택">${tabs}</div>
   <div id="panel" aria-live="polite"></div>
-  <div class="more"><details><summary>개발 과정 및 구현 범위</summary>
-   <p>${p.context}</p><p>${p.note}</p>${tags(p)}</details>
+  <div class="more">
+   ${tags(p)}
    <div class="pager"><button aria-label="이전 화면">←</button><output></output><button aria-label="다음 화면"><span></span> →</button></div>
   </div>
+  <section class="case-study" aria-labelledby="case-title">
+   <div class="case-header"><h3 id="case-title" tabindex="-1">${study.title}</h3>
+    ${link(repo+'/'+study.proof[1],study.proof[0],'code-link')}</div>
+   <dl>
+    <div><dt>문제</dt><dd>${study.problem}</dd></div>
+    <div><dt>해결 과정</dt><dd>${study.action}</dd></div>
+    <div><dt>결과</dt><dd>${study.result}</dd></div>
+   </dl>
+   <small>${p.note} ${p.demo?link('https://github.com/chmuho/stock-analysis-app','초기 코드','code-link'):''}</small>
+  </section>
  </div>`;
  const buttons=[...details.querySelectorAll('.switch button')];
+ $('.jump-case').onclick=()=>{
+   $('#case-title').focus({preventScroll:true});
+   $('.case-study').scrollIntoView({block:'start',behavior:'instant'});
+ };
  const panel=$('#panel');
  let index=0;
  function select(i){

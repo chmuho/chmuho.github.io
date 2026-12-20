@@ -38,7 +38,7 @@ em{letter-spacing:-.05em}
 
 .block{padding:44px 0 52px}
 h2{display:flex;align-items:center;gap:13px;font-size:35px;letter-spacing:-.05em;font-weight:800;line-height:1.3}
-small{font:700 17px/1.2 Consolas,monospace;letter-spacing:0;color:var(--blue)}
+#count{font:700 17px/1.2 Consolas,monospace;letter-spacing:0;color:var(--blue)}
 #filters{gap:6px}
 #filters button{padding:8px 16px;font-size:15px;border-radius:24px;color:var(--text)}
 #filters button:hover{background:var(--sub)}
@@ -125,7 +125,7 @@ dialog:not(#zoom){width:min(94vw,1080px);scrollbar-width:thin}
 .project-head{padding-right:40px;flex-wrap:wrap}
 .project-head h2{padding:0}
 #detail .actions{margin:0;flex-wrap:wrap;gap:8px}
-#detail .actions a{height:38px;font-size:14px;padding:0 14px;gap:5px}
+#detail .actions :is(a,button){height:38px;font-size:14px;padding:0 14px;gap:5px}
 #detail .switch{margin:17px 0 20px;gap:8px 22px;border-bottom:1px solid var(--line)}
 .switch button{font-size:15px;font-weight:650;padding:8px 0 11px;border-radius:0;color:var(--text);background:none;border-bottom:3px solid transparent}
 .switch button[aria-pressed=true],.switch button:hover{color:var(--blue);background:none;border-color:currentColor}
@@ -144,9 +144,18 @@ dialog:not(#zoom){width:min(94vw,1080px);scrollbar-width:thin}
 .chapters button:hover,.chapters button:focus-visible{box-shadow:inset 0 0 0 1px var(--blue)}
 .chapters span{color:var(--blue);font-variant-numeric:tabular-nums}
 .more{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);align-items:start}
-.more details{font-size:14px;color:var(--text)}
-.more summary{cursor:pointer;font-weight:650;line-height:36px}
-#detail .more p{font-size:14px;margin-bottom:8px}
+.more .tags{margin:0}
+#detail .more{align-items:center}
+.case-study{margin-top:18px;padding:20px 22px 16px;background:var(--wash);border-radius:14px;scroll-margin-top:48px}
+.case-header{display:flex;justify-content:space-between;align-items:baseline;gap:10px 18px;flex-wrap:wrap}
+.case-header h3{margin:0;font-size:20px;line-height:1.4;text-wrap:balance}
+.code-link{font-size:14px;color:var(--blue);gap:4px}
+.code-link:hover{text-decoration:underline;text-underline-offset:4px}
+.case-study dl{margin:14px 0;display:grid;grid-template-columns:1fr 1fr 1.08fr;gap:24px}
+.case-study dl div+div{border-left:1px solid var(--line);padding-left:22px}
+.case-study dt,.tech dt{font-weight:750;font-size:14px;color:var(--blue)}
+.case-study dd{margin:4px 0 0;color:var(--ink);font-size:15px;line-height:1.6}
+.case-study small{display:block;border-top:1px solid var(--line);padding-top:11px;color:var(--text);font-size:13px}
 .pager{flex:none;font:600 14px/1.1 Consolas,monospace;gap:12px}
 .pager button{width:36px;height:36px;font:20px Arial;border:1px solid var(--line);border-radius:50%}
 .pager button:hover{background:var(--sub)}
@@ -166,7 +175,7 @@ dialog:not(#zoom){width:min(94vw,1080px);scrollbar-width:thin}
 .project-head{display:block;padding:0}
 .project-head h2{padding-right:32px}
 #detail .actions{margin-top:12px;gap:5px;justify-content:flex-start}
-#detail .actions a{font-size:13px;height:33px;padding:0 9px;gap:2px}
+#detail .actions :is(a,button){font-size:13px;height:33px;padding:0 9px;gap:2px}
 #detail .switch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:14px 0;border:0}
 #detail .switch button{grid-column:span 2}
 #detail .switch:has(>:nth-child(4):last-child) button,
@@ -180,12 +189,17 @@ dialog:not(#zoom){width:min(94vw,1080px);scrollbar-width:thin}
 .story p{font-size:14px}
 .story small{margin-top:7px;font-size:12px}
 .more{margin-top:13px;padding-top:10px;gap:4px}
-.more details{font-size:13px}
+.case-study{padding:16px;margin-top:14px}
+.case-header h3{font-size:18px}
+.case-study dl{grid-template-columns:1fr;gap:12px}
+.case-study dl div+div{border:0;padding:0}
+.case-study dd{font-size:14px;margin-top:2px}
+#detail .more{align-items:start}
 .pager{gap:6px;font-size:12px}
 .pager button{width:32px;height:32px}
 .close{top:8px;margin-right:8px}
 }
-@media(max-width:380px){#detail .actions a{padding:0 6px;font-size:12px}.more summary{font-size:12px}}
+@media(max-width:380px){#detail .actions :is(a,button){padding:0 6px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* Applicant profile */
 .hero{justify-content:space-around;gap:4%;padding-block:46px}
@@ -209,8 +223,11 @@ h1{margin:16px 0}
 
 .copy p{max-width:35em;font-size:clamp(16px,1.35vw,18px);text-wrap:balance}
 #skills{border-top:0;border-bottom:1px solid var(--line)}
-.certs{display:grid;grid-template-columns:auto 1fr;gap:3%;align-items:center;padding:28px 0}
-.certs h2{font-size:22px;letter-spacing:-.04em}
+.tech,.certs{display:grid;grid-template-columns:110px 1fr;gap:3%;align-items:center;padding:21px 0}
+.tech{border-bottom:1px solid var(--line)}
+.tech h2,.certs h2{font-size:22px;letter-spacing:-.04em}
+.tech dl{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0}
+.tech dd{font-weight:600;font-size:clamp(14px,1.22vw,16px);margin:2px 0 0;letter-spacing:0;line-height:1.4}
 .certs ul{list-style:none;display:flex;justify-content:space-between;gap:10px;margin:0;padding:0}
 .certs li{display:flex;gap:9px;align-items:center;font-size:clamp(15px,1.25vw,18px);font-weight:720;line-height:1.35}
 .certs svg{width:40px;height:40px;padding:9px;flex:none;border-radius:12px;color:var(--blue);background:var(--sub);stroke-width:1.85}
@@ -256,7 +273,8 @@ h1{margin:16px 0}
 @media(max-width:1050px){
 nav{gap:22px}
 .portrait{margin-right:4%}
-.certs{display:block}
+.certs,.tech{display:block}
+.tech dl{margin-top:12px}
 .certs ul{margin-top:14px}
 .certs svg{width:32px;height:32px;padding:6px}
 #experience .block{display:block}
@@ -265,6 +283,7 @@ nav{gap:22px}
 @media(max-width:900px){
 nav{gap:16px;font-size:14px}
 .certs ul{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tech dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .portrait{width:25%}
 .hero .actions{gap:16px}
 .service dl div{gap:8px}
@@ -284,8 +303,11 @@ h1{font-size:clamp(28px,8.2vw,42px);margin:10px 0}
 .hero .actions{margin-top:18px;gap:16px}
 .hero .mail{font-size:14px;gap:5px}
 .hero .mail svg{width:17px}
-.certs{display:block;padding:20px 0}
-.certs h2,#experience h2{font-size:19px}
+.certs,.tech{display:block;padding:18px 0}
+.certs h2,.tech h2,#experience h2{font-size:19px}
+.tech dl{display:grid;grid-template-columns:6.4em 1fr;gap:6px 8px;font-size:14px}
+.tech dl div{display:contents}
+.tech dt,.tech dd{font-size:inherit;margin:0}
 .certs ul{grid-template-columns:repeat(2,1fr);gap:12px 6px}
 .certs li{gap:7px;font-size:14px}
 .certs svg{width:32px;height:32px;padding:6px;border-radius:9px}
