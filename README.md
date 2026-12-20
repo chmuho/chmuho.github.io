@@ -22,7 +22,7 @@
 - [주식 분석과 자동 모의매매](https://chmuho.github.io/#trade) · 초기 버전, 대시보드, 거래 재생, 매도 시점과 거래복기 · [시연](https://chmuho.github.io/stock-strategy-lab/)
 - [얼굴 인식 스마트 도어락](https://chmuho.github.io/#door) · 잠금 제어, 사용자 등록, 일반·마스크 사진 확인과 출입 기록 관리
 - [MUHO-LOL](https://chmuho.github.io/#lol) · 검색 홈, 검색 결과, 최근 10경기와 소환사 비교
-- [스테이크 주문 관리](https://chmuho.github.io/#desk) · 메뉴 편집, 주문 내역, 기간별 매출 집계
+- [스테이크 주문 관리](https://chmuho.github.io/#desk) · 예약 주문, 초기 메뉴판, 메뉴 편집, 주문 내역, 기간별 매출 집계
 - [TCP 파일 전송 실험](https://chmuho.github.io/#transfer) · 동시 전송, 수신 기록과 예외 처리
 - [학기 노트](https://chmuho.github.io/#semester) · 학점 가중평균, 과목 편집, 학기 전환과 일정
 - [Draw AI Studio](https://chmuho.github.io/#studio) · 변환 설정과 생성 지시문

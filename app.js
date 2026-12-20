@@ -64,16 +64,18 @@ const projects = [
  },
  {
   title:'스테이크 주문 관리',repo:'steak-order-desk',art:'desk',color:'#d6efea',group:[3,4],
-  desc:'메뉴 가격을 바꿔도 지난 주문의 금액은 그대로 남습니다. 주문 내역에서 수량과 굽기를 수정하고 기간별 매출을 확인할 수 있습니다.',
+  desc:'달력에서 날짜를 골라 스테이크를 미리 주문합니다. 예약 당시 가격을 보관하고, 주문을 완료한 날의 매출에 한 번만 반영합니다.',
   tags:['C#','WinForms','SQLite'],
   study:{
-   title:'가격을 바꾸면 지난달 매출도 달라질까?',
-   problem:'주문 내역을 조회할 때마다 현재 메뉴판의 가격을 가져오면 가격을 올린 날 이전 매출까지 늘어납니다.',
-   action:'주문을 등록할 때 메뉴 이름과 단가를 주문 테이블에 함께 저장했습니다. 수량을 수정하면 주문 당시 단가로 다시 계산합니다.',
-   result:'메뉴 가격을 변경하고 삭제한 뒤 DB를 다시 열어도 주문이 남는지 검사했습니다. 중복 메뉴와 주문이 없는 기간을 포함한 저장·집계 검사 8개를 통과했습니다.',
-   proof:['주문과 매출 집계 코드','blob/main/Store.cs']
+   title:'같은 날 안심 두 개를 두 팀이 주문하면?',
+   problem:'처음에는 날짜와 메뉴 번호, 수량을 이어 붙여 주문번호를 만들었습니다. 두 팀의 주문이 같으면 번호가 겹쳐 변경할 주문을 구분하기 어려웠습니다.',
+   action:'SQLite가 예약마다 고유 번호를 발급하도록 바꿨습니다. 주문을 완료할 때는 매출 등록과 대기 목록 삭제를 하나의 트랜잭션으로 묶었습니다.',
+   result:'동일한 예약을 두 건 등록한 뒤 하나는 취소하고 다른 하나는 수량을 변경해 완료했습니다. 메뉴 가격이 바뀌어도 예약한 단가가 유지되고, 다시 완료를 시도해도 매출은 한 번만 기록됐습니다.',
+   proof:['예약 처리 코드','blob/main/Store.cs']
   },
   screens:[
+   ['desk-reservation','예약 주문','예약한 날짜와 금액을 한눈에 확인합니다.','달력에서 날짜를 고르고 굽기와 수량을 선택합니다. 아래 대기 목록에서 예약을 선택하면 내용을 변경하거나 취소할 수 있습니다.','5월 23일 안심 스테이크 2개 · 78,000원은 완료 전까지 매출에서 제외됩니다.'],
+   ['desk-original','초기 메뉴판','처음 만든 메뉴판에도 달력이 있었습니다.','대학 과제에서 메뉴를 고르고 수량을 조절한 뒤 총금액을 누르면 오른쪽에 주문서가 만들어졌습니다. 앞 화면과 같은 날짜, 같은 메뉴를 입력했습니다.','당시 화면 배치와 계산 코드에 예시 데이터를 넣어 재현했습니다.'],
    ['desk-menu','메뉴 관리','메뉴판에서 이름과 가격을 바로 수정합니다.','왼쪽 목록에서 메뉴를 고르면 오른쪽에 이름과 가격이 채워집니다. 같은 이름을 두 번 등록하면 저장을 막습니다.'],
    ['desk-orders','주문 내역','수량을 바꾸면 주문 금액도 달라집니다.','메뉴와 굽기, 수량을 고르면 합계가 표시됩니다. 기존 주문을 선택하면 수량이나 굽기를 고칠 수 있습니다.','예시 주문 10번은 살치살 스테이크 2개로 총 84,000원입니다.'],
    ['desk-sales','매출 분석','주문 건수와 판매 수량을 구분합니다.','시작일과 종료일을 선택하면 전체 매출과 주문당 평균을 계산합니다. 메뉴별 표에서는 어떤 메뉴가 얼마나 팔렸는지 비교할 수 있습니다.','예시 주문 12건 · 16개 판매 · 총 660,000원']
@@ -160,7 +162,7 @@ const $ = s=>document.querySelector(s);
 const icon='<svg class="sm"><use href="#out"/></svg>';
 const details=$('dialog'),zoom=$('#zoom');
 const evidence={
- desk:['Windows · 매장 관리','주문 화면 보기','저장·집계 검사','steak-order-desk/blob/main/Program.cs'],
+ desk:['Windows · 매장 관리','예약 화면 보기','검증 코드','steak-order-desk/blob/main/Program.cs'],
  transfer:['네트워크 · 동시 처리','실험 결과 보기','송수신 코드','winsock-transfer-lab/blob/main/transfer.c'],
  semester:['Android · 학사 관리','앱 화면 보기','앱 테스트','semester-planner/blob/main/app/src/androidTest/java/dev/muho/semester/PlannerTest.java'],
  rover:['자율주행 · 팀 프로젝트','주행 실험','제작 가이드','ros-indoor-rover/blob/main/docs/BUILD.md'],
@@ -176,7 +178,7 @@ function source(id){
 }
 const shot=([id,label])=>{
  const alt={users:'가상 사용자 두 명의 얼굴 사진과 등록 상태',enrolled:'데모 A의 일반 등록 사진과 마스크 착용 사진을 나란히 보여주는 예시'};
- const version=id==='drive'?'?v=9':['users','register'].includes(id)?'?v=5':'';
+ const version=id.startsWith('desk-')?'?v=15':id==='drive'?'?v=9':['users','register'].includes(id)?'?v=5':'';
  return `<img src="${source(id)}${version}" alt="${alt[id]||label}">`;
 };
 let stopPreview=()=>{};
@@ -212,7 +214,7 @@ function attachPreview(el){
  stopPreview=()=>{video.pause();observer.disconnect();modalObserver.disconnect();prefs.removeEventListener('change',change);document.removeEventListener('visibilitychange',update)};
 }
 function cover(p){
- const ids={trade:['dashboard'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['drive'],desk:['desk-orders'],transfer:['net-transfer'],semester:['sem-term','sem-planner']};
+ const ids={trade:['dashboard'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['drive'],desk:['desk-reservation'],transfer:['net-transfer'],semester:['sem-term','sem-planner']};
  const photos=ids[p.art].map(id=>shot(p.screens.find(s=>s[0]===id))).join('');
  const reel=p.art==='rover'?'<video class="reel" muted loop playsinline aria-hidden="true" preload="none" src="assets/rover-preview.mp4?v=11"></video><span class="reel-tag">주행 실험</span><button class="preview-toggle" aria-label="주행 미리보기 재생">▶</button>':'';
  return `<div class="preview ${p.art}" style="--tone:${p.color}">${photos}${reel}</div>`;
