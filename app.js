@@ -63,6 +63,24 @@ const projects = [
   note:'공개 화면에는 가상 사용자와 예시 기록을 사용했습니다. 등록 사진은 AI로 만든 가상 인물입니다.'
  },
  {
+  title:'스테이크 주문 관리',repo:'steak-order-desk',art:'desk',color:'#d6efea',group:[3,4],
+  desc:'메뉴 가격을 바꿔도 지난 주문의 금액은 그대로 남습니다. 주문 내역에서 수량과 굽기를 수정하고 기간별 매출을 확인할 수 있습니다.',
+  tags:['C#','WinForms','SQLite'],
+  study:{
+   title:'가격을 바꾸면 지난달 매출도 달라질까?',
+   problem:'주문 내역을 조회할 때마다 현재 메뉴판의 가격을 가져오면 가격을 올린 날 이전 매출까지 늘어납니다.',
+   action:'주문을 등록할 때 메뉴 이름과 단가를 주문 테이블에 함께 저장했습니다. 수량을 수정하면 주문 당시 단가로 다시 계산합니다.',
+   result:'메뉴 가격을 변경하고 삭제한 뒤 DB를 다시 열어도 주문이 남는지 검사했습니다. 중복 메뉴와 주문이 없는 기간을 포함한 저장·집계 검사 8개를 통과했습니다.',
+   proof:['주문과 매출 집계 코드','blob/main/Store.cs']
+  },
+  screens:[
+   ['desk-menu','메뉴 관리','메뉴판에서 이름과 가격을 바로 수정합니다.','왼쪽 목록에서 메뉴를 고르면 오른쪽에 이름과 가격이 채워집니다. 같은 이름을 두 번 등록하면 저장을 막습니다.'],
+   ['desk-orders','주문 내역','수량을 바꾸면 주문 금액도 달라집니다.','메뉴와 굽기, 수량을 고르면 합계가 표시됩니다. 기존 주문을 선택하면 수량이나 굽기를 고칠 수 있습니다.','예시 주문 10번은 살치살 스테이크 2개로 총 84,000원입니다.'],
+   ['desk-sales','매출 분석','주문 건수와 판매 수량을 구분합니다.','시작일과 종료일을 선택하면 전체 매출과 주문당 평균을 계산합니다. 메뉴별 표에서는 어떤 메뉴가 얼마나 팔렸는지 비교할 수 있습니다.','예시 주문 12건 · 16개 판매 · 총 660,000원']
+  ],
+  note:'대학 과제를 공개용으로 다시 구현했습니다. 예시 매장의 주문을 사용하며 결제 기능은 포함하지 않습니다.'
+ },
+ {
   title:'MUHO-LOL',repo:'lol-analyzer',art:'lol',color:'#dce1fc',group:[1,3],
   desc:'소환사를 검색하면 최근 10경기를 챔피언과 포지션별로 정리합니다. 첫 검색 결과를 그대로 두고 다른 소환사의 전적과 비교할 수 있습니다.',
   tags:['JavaScript','Express','Node.js'],
@@ -80,6 +98,44 @@ const projects = [
    ['compare','소환사 비교','다른 소환사의 전적을 옆에 불러옵니다','비교할 소환사로 Guest#TEST를 추가하면 두 사람의 랭크와 최근 승률, 평균 KDA가 한 화면에 나옵니다. 두 검색 결과를 번갈아 열 필요가 없습니다.']
   ],
   note:'공개 화면은 가상 소환사의 예시입니다. 게임 관련 이미지와 명칭은 Riot Games에 귀속됩니다.'
+ },
+ {
+  title:'TCP 파일 전송 실험',repo:'winsock-transfer-lab',art:'transfer',color:'#dbe5f4',group:[4],
+  desc:'세 클라이언트가 보낸 파일을 각각 저장하고 원본과 대조합니다. 전송 도중 연결이 끊겼을 때 남은 파일까지 점검합니다.',
+  tags:['C','Winsock 2','Python'],
+  study:{
+   title:'여러 파일이 동시에 도착해도 섞이지 않게 하려면?',
+   problem:'초기 과제에서는 서로 다른 연결이 하나의 출력 파일에 데이터를 썼습니다. 전송 내용이 섞이면 어느 파일이 온전히 도착했는지 알 수 없었습니다.',
+   action:'연결마다 수신 작업과 임시 파일을 분리했습니다. 처음 전달받은 크기만큼 모두 저장한 뒤에만 최종 파일로 바꾸고 수신 크기를 응답합니다.',
+   result:'총 1,055,940바이트를 전송해 세 파일 모두 원본과 일치했습니다. 중단·용량 초과·이름 충돌을 재현해 임시 파일이 남지 않는 것도 확인했습니다.',
+   proof:['자동 검증 코드','blob/main/verify.py']
+  },
+  screens:[
+   ['net-transfer','전송 요약','보낸 파일과 도착한 파일을 직접 대조합니다.','빈 파일부터 약 1MB까지 크기가 다른 세 파일을 동시에 보냅니다. Python으로 수신 파일을 다시 읽어 원본과 바이트 단위로 비교합니다.'],
+   ['net-receipts','수신 로그','연결마다 전송이 끝났는지 확인합니다.','수신 측이 기록한 파일 크기와 송신 측에 돌려준 확인 응답을 함께 표시합니다. 크기가 0인 파일도 정상적으로 전송되는지 확인했습니다.'],
+   ['net-failures','예외 처리','전송이 끊긴 파일은 완료 목록에 올리지 않습니다.','4,096바이트를 보내겠다고 알리고 3바이트만 보낸 뒤 연결을 끊었습니다. 용량이 한도를 넘거나 같은 이름의 파일이 있는 경우도 따로 시험했습니다.']
+  ],
+  note:'대학 네트워크 과제의 공개 개정판입니다. 같은 PC에서 실행한 TCP 송수신 테스트 결과를 HTML로 출력했습니다.'
+ },
+ {
+  title:'학기 노트',repo:'semester-planner',art:'semester',color:'#dbe9ff',group:[4],
+  desc:'학기별로 수강 과목을 관리하고 전체 평점과 전공 평점을 따로 계산합니다. 과제와 발표 일정도 날짜순으로 확인할 수 있습니다.',
+  tags:['Java','Android','SQLite'],
+  study:{
+   title:'이수 학점이 다른 과목의 평점은 어떻게 계산할까?',
+   problem:'모든 과목의 점수를 더해 과목 수로 나누면 2학점 과목과 3학점 과목의 영향이 같아집니다. 학기별로 화면도 따로 관리해야 했습니다.',
+   action:'학기 정보를 과목과 함께 저장해 같은 화면을 재사용했습니다. 각 과목의 평점에 학점을 곱한 뒤 합계를 총 이수 학점으로 나눴습니다.',
+   result:'예시 과목 세 개로 전체와 전공 평점을 따로 검산하고, 학기를 바꾸거나 한 과목을 수정·삭제해도 다른 학기 기록과 섞이지 않도록 구성했습니다.',
+   proof:['평점 계산과 저장 코드','blob/main/app/src/main/java/dev/muho/semester/DBHelper.java']
+  },
+  screens:[
+   ['sem-term','성적표','전체 평점과 전공 평점을 나란히 봅니다.','과목별 이수 학점을 반영해 평균을 계산합니다. 전공 평점에는 전공으로 표시한 과목만 포함합니다.','화면의 과목과 점수는 계산 검증용 예시입니다.'],
+   ['sem-edit','과목 편집','전공 여부와 학점을 한곳에서 수정합니다.','과목을 선택해 전공 여부, 이수 학점, 평점을 고칩니다. 같은 학기에 같은 과목을 중복으로 넣거나 4.5점을 초과하면 저장하지 않습니다.'],
+   ['sem-second','학기 전환','두 학기의 성적을 구분합니다.','2학기로 전환하면 해당 학기의 과목만 불러옵니다. 이 예시에서 전공 두 과목은 각 3학점으로 전공 평점은 4.25입니다.'],
+   ['sem-planner','일정 관리','같은 날의 일정도 각각 남깁니다.','날짜를 선택해 일정을 추가하면 날짜순으로 정렬됩니다. 팀 발표와 앱 시연 준비가 같은 날이어도 한쪽이 덮어써지지 않습니다.'],
+   ['sem-jobs','취업 정보','채용 사이트는 휴대폰 브라우저에서 엽니다.','고용24, 사람인, 잡코리아 중 선택한 사이트를 외부 브라우저로 연결합니다. 링크를 열 앱이 없을 때는 안내 문구를 표시합니다.']
+  ],
+  note:'대학 Android 과제의 공개 개정판입니다. Android 14 에뮬레이터에서 예시 과목과 일정으로 실행한 화면입니다.'
  },
  {
   title:'Draw AI Studio',repo:'Draw-Ai-studio',art:'studio',color:'#eee4ff',group:[2,1],
@@ -104,13 +160,20 @@ const $ = s=>document.querySelector(s);
 const icon='<svg class="sm"><use href="#out"/></svg>';
 const details=$('dialog'),zoom=$('#zoom');
 const evidence={
+ desk:['Windows · 매장 관리','주문 화면 보기','저장·집계 검사','steak-order-desk/blob/main/Program.cs'],
+ transfer:['네트워크 · 동시 처리','실험 결과 보기','송수신 코드','winsock-transfer-lab/blob/main/transfer.c'],
+ semester:['Android · 학사 관리','앱 화면 보기','앱 테스트','semester-planner/blob/main/app/src/androidTest/java/dev/muho/semester/PlannerTest.java'],
  rover:['자율주행 · 팀 프로젝트','주행 실험','제작 가이드','ros-indoor-rover/blob/main/docs/BUILD.md'],
  trade:['데이터 처리 · 거래 재생','모의매매 시연','단위 테스트 10건','stock-strategy-lab/tree/main/test'],
  door:['IoT · 웹 서비스','관리 화면 보기','제어 코드','rasberry/blob/main/final_doorlock.py'],
  lol:['API 연동 · 데이터 분석','검색 과정 보기','캐시 구현','lol-analyzer/blob/main/server.js#L19-L69'],
  studio:['이미지 생성 도구 · 프로토타입','작업 과정 보기','실험 기록','Draw-Ai-studio#한계점']
 };
-const source=id=>id==='flow'?'assets/flow.svg':'assets/'+id+(['rover','path','sensors','motors','drive'].includes(id)?'.jpg':'.webp');
+function source(id){
+ if(id==='flow')return 'assets/flow.svg';
+ if(/^(desk|net|sem)-/.test(id))return 'assets/'+id+'.png';
+ return 'assets/'+id+(['rover','path','sensors','motors','drive'].includes(id)?'.jpg':'.webp');
+}
 const shot=([id,label])=>{
  const alt={users:'가상 사용자 두 명의 얼굴 사진과 등록 상태',enrolled:'데모 A의 일반 등록 사진과 마스크 착용 사진을 나란히 보여주는 예시'};
  const version=id==='drive'?'?v=9':['users','register'].includes(id)?'?v=5':'';
@@ -149,7 +212,7 @@ function attachPreview(el){
  stopPreview=()=>{video.pause();observer.disconnect();modalObserver.disconnect();prefs.removeEventListener('change',change);document.removeEventListener('visibilitychange',update)};
 }
 function cover(p){
- const ids={trade:['dashboard'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['drive']};
+ const ids={trade:['dashboard'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['drive'],desk:['desk-orders'],transfer:['net-transfer'],semester:['sem-term','sem-planner']};
  const photos=ids[p.art].map(id=>shot(p.screens.find(s=>s[0]===id))).join('');
  const reel=p.art==='rover'?'<video class="reel" muted loop playsinline aria-hidden="true" preload="none" src="assets/rover-preview.mp4?v=11"></video><span class="reel-tag">주행 실험</span><button class="preview-toggle" aria-label="주행 미리보기 재생">▶</button>':'';
  return `<div class="preview ${p.art}" style="--tone:${p.color}">${photos}${reel}</div>`;
@@ -161,6 +224,12 @@ function render(filter=0){
  stopPreview();stopPreview=()=>{};
  $('#cards').replaceChildren();
  for(const p of list){
+   if(!filter&&p.art==='transfer'){
+     const heading=document.createElement('h3');
+     heading.className='collection-title';
+     heading.textContent='추가 프로젝트';
+     $('#cards').append(heading);
+   }
    const el=document.createElement('article');
    el.className='card '+p.art;
    const [focus,action,proof,path]=evidence[p.art];
@@ -172,6 +241,7 @@ function render(filter=0){
  }
 }
 function show(p){
+ details.dataset.project=p.art;
  const repo='https://github.com/chmuho/'+p.repo;
  const study=p.study;
  const tabs=p.screens.map(s=>`<button aria-controls="panel">${s[1]}</button>`).join('');
@@ -268,9 +338,10 @@ function route(){
  else if(details.open)details.close();
 }
 details.onclose=()=>{
+ if(details.open)return;
  details.querySelector('video')?.pause();$('#detail').replaceChildren();details.onkeydown=null;
  const current=projects.find(p=>'#'+p.art===location.hash);
- if(current){
+ if(current&&current.art===details.dataset.project){
   history.replaceState(null,'',location.pathname+location.search+'#projects');
   const button=$('.card.'+current.art+' h3 button');
   if(button){
