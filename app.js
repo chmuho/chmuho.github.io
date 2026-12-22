@@ -22,23 +22,27 @@ const projects = [
  },
  {
   title:'주식 분석과 자동 모의매매',repo:'stock-strategy-lab',art:'trade',color:'#dce9ff',group:[1,3],
-  desc:'여러 종목을 동시에 살피며 조건에 맞는 순간을 포착합니다. 장이 끝나면 차트에서 매매 근거와 모의 체결 가격, 비용을 뺀 손익을 함께 확인할 수 있습니다.',
-  tags:['Python','JavaScript','Node.js','Canvas'],
+  desc:'국내장과 미국장에서 종목을 찾고, 조건을 통과한 주문을 모의 체결합니다. 거래를 다시 열면 그때 어떤 정보를 볼 수 있었고 왜 사고팔았는지 확인할 수 있습니다.',
+  tags:['JavaScript','Node.js','SQLite','SSE','Canvas'],
   study:{
-   title:'수익이 나던 거래가 왜 손실로 끝났을까?',
-   problem:'목표가에 팔면 같은 종목을 더 비싸게 다시 사는 일이 생겼습니다. 매도를 늦추면 한때 이익이었던 거래가 손실로 끝나기도 했습니다.',
-   action:'매수 신호와 체결 시각을 따로 기록하고, 보유 중 예상 손익과 매도 후 순손익을 1분씩 비교할 수 있게 했습니다.',
-   result:'같은 가격에 산 두 사례에서 손익이 갈리는 시점을 확인할 수 있습니다. 신호 이전 체결 제외, 거래 시간 판정 등 단위 테스트 10건을 통과했습니다.',
-   proof:['체결 시점 테스트','blob/main/test/entry-quality.test.js#L21-L28']
+   title:'매수할 때는 아직 없던 뉴스가 기록에 섞인다면?',
+   problem:'뉴스 조회를 기다리면 다음 체결을 놓칠 수 있습니다. 반대로 뒤늦게 도착한 기사까지 매수 근거에 넣으면 당시의 판단을 재현할 수 없습니다.',
+   action:'돌파를 관측한 시점에 뉴스를 요청하고, 매수 시점까지 도착한 기사만 판단 기록에 연결했습니다. 발행 시각과 최초 수신 시각을 구분하고 SQLite 저장은 별도 워커에서 처리합니다.',
+   result:'코발트모터 사례에서는 뉴스 응답을 기다리지 않고 14주를 모의 매수합니다. 나중에 기사가 도착해도 매수 당시의 기록은 수신 대기로 남습니다.',
+   proof:['재생·잔액 검증 코드','blob/main/test/replay.test.js']
   },
   screens:[
-   ['analysis','초기 버전','처음에는 관심 종목을 직접 골랐습니다','투자금을 입력하면 종목별 위험도와 거래량, 예상 세후 손익을 비교하는 도구로 시작했습니다. 한 종목을 살피다가 다른 종목의 움직임을 놓치는 일이 생겨 장중 감시 기능을 추가했습니다.','개인 투자 분석 도우미 · 예시 가격'],
-   ['dashboard','대시보드','매수 조건을 통과한 이유가 차트 옆에 남습니다','서버가 장중 후보를 갱신하고 1분 동안의 거래가 끝날 때마다 조건을 확인합니다. 화면 속 종목은 거래량이 평균의 1.8배로 늘며 직전 고점을 넘었습니다. B는 다음 분에 모의 매수한 위치입니다.','대시보드 · 가상 종목과 예시 조건'],
-   ['trade','거래 재생','매수 신호부터 매도까지 1분씩 되짚습니다','시연의 가상 종목 A는 10시 5분에 신호가 나왔고, 다음 분에 10,090원에 한 주를 샀습니다. 10시 15분에 10,260원에 팔면 거래 비용을 빼고 137원이 남습니다.','공개 시연 · 가상 가격 · 상승 지속'],
-   ['exit','매도 시점','같은 시각에 사도 결과는 달랐습니다','가상 종목 B도 같은 가격에 한 주를 샀습니다. 10시 9분에는 이익이었지만 10시 15분까지 기다리자 비용을 포함해 93원 손실로 끝났습니다. 두 사례를 같은 시간 기준으로 비교할 수 있습니다.','공개 시연 · 가상 가격 · 상승분 반납'],
-   ['journal','거래복기','여러 거래의 결과를 날짜별로 비교합니다','연도와 월을 선택하면 매도한 날을 기준으로 거래 비용을 뺀 손익과 거래 건수가 나옵니다. 가운데 선에서 오른쪽은 이익, 왼쪽은 손실입니다.','별도의 모의 거래 예시 16건']
+   ['paper-preview','대시보드','한 종목의 판단을 시장과 계좌 안에서 봅니다','왼쪽은 거래대금 순위, 가운데는 선택한 종목의 1분봉, 오른쪽은 진입 조건입니다. 루멘칩은 매수 후 올랐지만 지금은 추격 매수 상한을 넘었습니다.','국내장 · 11월 20일 10시 14분 · 합성 시세'],
+   ['paper-market','시장 탐색','여러 종목을 같은 시각에 비교합니다','거래대금과 거래량, 5분 상대강도 순으로 가상 종목 24개를 정렬합니다. 종목을 선택하면 같은 시각의 차트와 조건표로 이동합니다.','국내장 · 거래대금 상위 16종목 감시'],
+   ['paper-buy','매수 판단','돌파와 매수 체결을 구분했습니다','루멘칩이 28,650원을 넘어선 뒤 다음 분에도 가격 범위와 수량 조건을 만족해 8주가 체결됐습니다. B는 매수 체결 위치입니다.','국내장 · 루멘칩 · 09시 50분'],
+   ['paper-account','모의 계좌','보유 중인 손익과 이미 확정된 손익을 나눕니다','보유 중인 세 종목을 지금 팔 경우의 손익과 앞서 청산한 두 건의 실현손익을 구분했습니다. 매수·매도 비용을 반영해 현금과 추정 순자산이 어떻게 달라지는지도 확인합니다.','국내장 · 10시 14분 · 초기 자금 100만 원'],
+   ['paper-exit','매도 판단','왜 팔았는지 차트에서 다시 확인합니다','코발트모터는 직전 분봉이 돌파선 아래에서 끝나 다음 분에 14주를 매도했습니다. S가 매도 위치입니다. 늦게 들어온 뉴스는 당시 매수 근거에서 빠져 있습니다.','국내장 · 코발트모터 · 10시 16분'],
+   ['paper-us','미국장','시장이 바뀌면 판단 기준과 거래 시간도 바뀝니다','다른 종목보다 얼마나 강한지, 거래량과 추세가 함께 움직이는지 직전 완성 봉에서 계산합니다. 신호가 확정된 이후의 체결만 매수가로 사용합니다.','미국장 · 현지 시각 · 달러 기준'],
+   ['paper-journal','거래 복기','하루의 손익에서 개별 매매로 돌아갑니다','11월과 12월을 나눠 흑자와 적자, 거래 수와 승률을 살펴봅니다. 날짜를 고른 뒤 종목을 누르면 매도 시점까지의 차트를 다시 볼 수 있습니다.','6개 합성 거래일 · 거래 비용 차감'],
+   ['paper-compare','전략 검증','조건 하나가 달라지면 결과가 어떻게 바뀔까요?','국내장에서는 가격 손절폭을, 미국장에서는 최소 진입 점수를 바꿉니다. 같은 시세에서 매수와 청산을 다시 계산해 거래 수, 승률, 순손익 변화를 비교합니다.','기본 규칙과 변경 규칙 · 각 날짜 독립 실행'],
+   ['analysis','초기 버전','관심 종목을 직접 비교하는 도구에서 출발했습니다','처음에는 투자금을 입력해 종목별 위험도와 거래량, 예상 세후 손익을 비교했습니다. 여러 종목을 동시에 관찰하기 위해 자동 탐색과 모의매매로 확장했습니다.','개인 투자 분석 도우미 · 예시 가격']
   ],
-  note:'공개 시연은 합성 가격으로 체결 순서와 비용 계산을 보여줍니다. 실제 투자 성과나 실계좌 주문 내역은 포함하지 않습니다.',
+  note:'공개 시연에서는 가상 종목과 합성 시세로 매매 규칙을 실행합니다. 실제 주문이나 투자 실적은 포함하지 않습니다.',
   demo:'https://chmuho.github.io/stock-strategy-lab/'
  },
  {
@@ -166,14 +170,14 @@ const evidence={
  transfer:['네트워크 · 동시 처리','실험 결과 보기','송수신 코드','winsock-transfer-lab/blob/main/transfer.c'],
  semester:['Android · 학사 관리','앱 화면 보기','앱 테스트','semester-planner/blob/main/app/src/androidTest/java/dev/muho/semester/PlannerTest.java'],
  rover:['자율주행 · 팀 프로젝트','주행 실험','제작 가이드','ros-indoor-rover/blob/main/docs/BUILD.md'],
- trade:['데이터 처리 · 거래 재생','모의매매 시연','단위 테스트 10건','stock-strategy-lab/tree/main/test'],
+ trade:['자동 모의매매 · 거래 복기','모의매매 시연','테스트 47건','stock-strategy-lab/tree/main/test'],
  door:['IoT · 웹 서비스','관리 화면 보기','제어 코드','rasberry/blob/main/final_doorlock.py'],
  lol:['API 연동 · 데이터 분석','검색 과정 보기','캐시 구현','lol-analyzer/blob/main/server.js#L19-L69'],
  studio:['이미지 생성 도구 · 프로토타입','작업 과정 보기','실험 기록','Draw-Ai-studio#한계점']
 };
 function source(id){
  if(id==='flow')return 'assets/flow.svg';
- if(/^(desk|net|sem)-/.test(id))return 'assets/'+id+'.png';
+ if(/^(desk|net|sem|paper)-/.test(id))return 'assets/'+id+'.png';
  return 'assets/'+id+(['rover','path','sensors','motors','drive'].includes(id)?'.jpg':'.webp');
 }
 const shot=([id,label])=>{
@@ -214,7 +218,7 @@ function attachPreview(el){
  stopPreview=()=>{video.pause();observer.disconnect();modalObserver.disconnect();prefs.removeEventListener('change',change);document.removeEventListener('visibilitychange',update)};
 }
 function cover(p){
- const ids={trade:['dashboard'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['drive'],desk:['desk-reservation'],transfer:['net-transfer'],semester:['sem-term','sem-planner']};
+ const ids={trade:['paper-preview'],door:['door','users'],lol:['profile','recent'],studio:['studio'],rover:['drive'],desk:['desk-reservation'],transfer:['net-transfer'],semester:['sem-term','sem-planner']};
  const photos=ids[p.art].map(id=>shot(p.screens.find(s=>s[0]===id))).join('');
  const reel=p.art==='rover'?'<video class="reel" muted loop playsinline aria-hidden="true" preload="none" src="assets/rover-preview.mp4?v=11"></video><span class="reel-tag">주행 실험</span><button class="preview-toggle" aria-label="주행 미리보기 재생">▶</button>':'';
  return `<div class="preview ${p.art}" style="--tone:${p.color}">${photos}${reel}</div>`;

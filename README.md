@@ -22,7 +22,7 @@
 ## 프로젝트별 바로가기
 
 - [ROS 실내 자율주행차](https://chmuho.github.io/#rover) · 주행 영상, 차체, 센서, 지도 작성, 경로 계획과 모터 제어 · [제작 가이드](https://github.com/chmuho/ros-indoor-rover/blob/main/docs/BUILD.md)
-- [주식 분석과 자동 모의매매](https://chmuho.github.io/#trade) · 초기 버전, 대시보드, 거래 재생, 매도 시점과 거래복기 · [시연](https://chmuho.github.io/stock-strategy-lab/)
+- [주식 분석과 자동 모의매매](https://chmuho.github.io/#trade) · 국내·미국 시장 탐색, 진입·청산 판단, 모의 계좌, 일별 복기, 전략 비교, 초기 버전 · [시연](https://chmuho.github.io/stock-strategy-lab/)
 - [얼굴 인식 스마트 도어락](https://chmuho.github.io/#door) · 잠금 제어, 사용자 등록, 일반·마스크 사진 확인과 출입 기록 관리
 - [MUHO-LOL](https://chmuho.github.io/#lol) · 검색 홈, 검색 결과, 최근 10경기와 소환사 비교
 - [스테이크 주문 관리](https://chmuho.github.io/#desk) · 예약 주문, 초기 메뉴판, 메뉴 편집, 주문 내역, 기간별 매출 집계
